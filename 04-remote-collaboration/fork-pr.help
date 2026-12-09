@@ -1,0 +1,24 @@
+# Fork و Pull Request Workflow
+
+## کاربرد و مدل ذهنی
+در Fork workflow توسعه‌دهنده از مخزن اصلی Fork می‌سازد، روی Fork خود Branch ایجاد می‌کند و با Pull Request تغییرات را برای بازبینی پیشنهاد می‌دهد.
+
+## Syntax
+```bash
+git remote add upstream <original-url>
+git fetch upstream
+git switch -c feature/change
+```
+
+## مثال و بررسی
+قبل از PR، Branch را با مقصد هماهنگ کن، تست‌ها را اجرا و diff را بازبینی کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با ابزارهای مشاهده‌ای مناسب بازبینی کن.
+
+## هشدارها
+Pull Request قابلیت پلتفرم میزبانی است؛ Git به‌تنهایی PR ایجاد نمی‌کند.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر آن را بر فایل‌ها، Index و تاریخچه بررسی کن.
