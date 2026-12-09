@@ -1,0 +1,37 @@
+# گزینه‌های پیشرفته git add
+
+## کاربرد و مدل ذهنی
+`git add` snapshot محتوای فعلی فایل‌ها را وارد Index می‌کند. انتخاب دقیق فایل و hunk از Commit ناخواسته جلوگیری می‌کند.
+
+## Syntax
+```bash
+git add -A
+git add -u
+git add -p
+git add -N new-file.txt
+git add --renormalize .
+```
+
+## Options و رفتار دقیق
+`-A` افزودن، تغییر و حذف در محدوده Repository؛ `-u` فقط فایل‌های tracked؛ `-p` انتخاب تعاملی hunk؛ `-N` ثبت intent-to-add؛ `--renormalize` اعمال دوباره قواعد attributes.
+
+## مثال عملی
+یک فایل را در دو بخش تغییر بده؛ با `git add -p file` فقط یک بخش را Stage کن و `git diff` را با `git diff --cached` مقایسه کن.
+
+## اثر بر وضعیت Repository
+Index تغییر می‌کند. Working Tree ممکن است پس از Stage دوباره تغییر کند.
+
+## تفاوت با فرمان‌های مشابه
+`git add .` از مسیر جاری به پایین را Stage می‌کند؛ `git add -A` تغییرها را در محدوده کامل مخزن لحاظ می‌کند.
+
+## Troubleshooting
+اگر فایل ignored است، پیش از `-f` علت ignore را بررسی کن. `git add -f` الگوی ignore را دور می‌زند.
+
+## هشدارها و نکات ایمنی
+Stage کردن Secret آن را آماده Commit می‌کند؛ پیش از Commit حتماً staged diff را بخوان.
+
+## تمرین عملی
+یک فایل tracked را تغییر بده، بخشی را Stage کن، دوباره تغییر بده و دو لایه diff را بررسی کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

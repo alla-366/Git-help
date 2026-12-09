@@ -1,0 +1,37 @@
+# گزینه‌های مهم git commit
+
+## کاربرد و مدل ذهنی
+`git commit` محتوای Index را به Commit تبدیل می‌کند. گزینه‌ها پیام، Editor و نحوه انتخاب فایل‌ها را کنترل می‌کنند.
+
+## Syntax
+```bash
+git commit -m "message"
+git commit -am "message"
+git commit --allow-empty -m "checkpoint"
+git commit --amend
+git commit --no-verify -m "message"
+```
+
+## Options و رفتار دقیق
+`-m` پیام مستقیم؛ `-a` تغییر و حذف فایل‌های tracked را Stage می‌کند اما فایل untracked را نه؛ `--amend` Commit آخر را جایگزین می‌کند؛ `--allow-empty` Commit بدون تغییر؛ `--no-verify` Hookهای pre-commit و commit-msg را رد می‌کند.
+
+## مثال عملی
+یک فایل tracked و یک فایل جدید بساز؛ `git commit -am` را در مخزن آزمایشی اجرا و ببین کدام فایل وارد Commit می‌شود.
+
+## اثر بر وضعیت Repository
+Commit جدید HEAD را جلو می‌برد؛ amend شناسه Commit قبلی را عوض می‌کند؛ `-a` Index را هم تغییر می‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`commit -a` جایگزین کامل `add` نیست چون فایل untracked را اضافه نمی‌کند. Amend با ساخت Commit مستقل متفاوت است.
+
+## Troubleshooting
+اگر Editor باز نمی‌شود، `core.editor` و `GIT_EDITOR` را بررسی کن؛ اگر Hook شکست خورد علت آن را رفع کن.
+
+## هشدارها و نکات ایمنی
+Commit منتشرشده را بدون هماهنگی amend نکن. `--no-verify` می‌تواند کنترل کیفیت تیم را دور بزند.
+
+## تمرین عملی
+یک فایل tracked و یک فایل جدید بساز؛ اثر `-a` را بررسی و سپس Commit کامل بساز.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

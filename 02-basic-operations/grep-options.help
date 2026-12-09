@@ -1,0 +1,37 @@
+# گزینه‌های git grep
+
+## کاربرد و مدل ذهنی
+`git grep` در فایل‌های تحت کنترل Git جست‌وجو می‌کند و می‌تواند Working Tree، Index یا Tree یک Commit را هدف بگیرد.
+
+## Syntax
+```bash
+git grep -n "TODO"
+git grep -i "error"
+git grep -n -E "foo|bar"
+git grep -l "token" -- '*.conf'
+git grep "pattern" HEAD -- src/
+```
+
+## Options و رفتار دقیق
+`-n` شماره خط؛ `-i` بدون حساسیت به حروف؛ `-E` regex گسترده؛ `-F` رشته ثابت؛ `-l` فقط نام؛ `-I` نادیده گرفتن باینری؛ `--cached` جست‌وجو در Index؛ revision قبل از `--` جست‌وجوی snapshot.
+
+## مثال عملی
+یک رشته را در Working Tree و سپس با `git grep pattern HEAD` جست‌وجو و نتایج را مقایسه کن.
+
+## اثر بر وضعیت Repository
+جست‌وجو فقط‌خواندنی است؛ انتخاب revision منبع جست‌وجو را عوض می‌کند.
+
+## تفاوت با فرمان‌های مشابه
+`git grep` روی محتوای tracked متمرکز است؛ `grep -R` فایل‌های غیر tracked را هم می‌گردد.
+
+## Troubleshooting
+اگر فایل پیدا نمی‌شود بررسی کن tracked باشد و pathspec محدودکننده نباشد.
+
+## هشدارها و نکات ایمنی
+جست‌وجوی Secret می‌تواند مقدار محرمانه را چاپ کند؛ خروجی را در لاگ عمومی CI ذخیره نکن.
+
+## تمرین عملی
+یک رشته را در Working Tree، Index و HEAD جست‌وجو کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

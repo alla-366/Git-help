@@ -1,0 +1,40 @@
+# گزینه‌های git branch
+
+## کاربرد و مدل ذهنی
+`git branch` refهای محلی را فهرست یا مدیریت می‌کند. Branch نامی متحرک است که معمولاً به آخرین Commit اشاره دارد.
+
+## Syntax
+```bash
+git branch
+git branch -a
+git branch -vv
+git branch --merged main
+git branch --no-merged main
+git branch --contains <commit>
+git branch -d feature
+git branch -m old new
+```
+
+## Options و رفتار دقیق
+`-a` محلی و remote-tracking؛ `-r` فقط remote-tracking؛ `-vv` upstream و ahead/behind؛ `--merged` شاخه‌های ادغام‌شده؛ `--contains` شاخه‌های شامل Commit؛ `-d` حذف امن؛ `-D` حذف اجباری؛ `-m` تغییرنام.
+
+## مثال عملی
+Branchهای ادغام‌شده در main را فهرست و فقط یک Branch آزمایشی ادغام‌شده را حذف کن.
+
+## اثر بر وضعیت Repository
+ایجاد، تغییرنام و حذف Branch ref را تغییر می‌دهد؛ فایل‌ها معمولاً هنگام Switch تغییر می‌کنند.
+
+## تفاوت با فرمان‌های مشابه
+`branch -d` فقط ref را حذف می‌کند؛ برای جابه‌جایی از `switch` استفاده کن. حذف Remote Branch با `git push origin --delete name` است.
+
+## Troubleshooting
+اگر حذف Branch رد شد با `git log main..branch` بررسی کن Commit منحصربه‌فرد دارد یا نه.
+
+## هشدارها و نکات ایمنی
+`-D` ممکن است دسترسی آسان به Commitهای ادغام‌نشده را از بین ببرد؛ ابتدا ref پشتیبان بساز.
+
+## تمرین عملی
+سه Branch بساز، یکی را Merge کن و خروجی `--merged` و `--no-merged` را مقایسه کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

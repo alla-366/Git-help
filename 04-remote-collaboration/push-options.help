@@ -1,0 +1,37 @@
+# گزینه‌های git push
+
+## کاربرد و مدل ذهنی
+`git push` refهای محلی و اشیای لازم را به Remote می‌فرستد؛ refspec مشخص می‌کند چه Branch یا Tag منتشر شود.
+
+## Syntax
+```bash
+git push -u origin feature/api
+git push origin HEAD:refs/heads/review
+git push --tags origin
+git push --delete origin old-branch
+git push --force-with-lease origin feature
+```
+
+## Options و رفتار دقیق
+`-u` upstream؛ `--all` همه Branchها؛ `--tags` همه Tagها؛ `--follow-tags` Tagهای annotated مرتبط؛ `--delete` حذف ref راه‌دور؛ `--force-with-lease` بازنویسی مشروط به وضعیت مورد انتظار Remote.
+
+## مثال عملی
+Branch جدید را با `-u` منتشر و سپس `git branch -vv` را بررسی کن.
+
+## اثر بر وضعیت Repository
+Remote refs تغییر می‌کنند؛ Force Push می‌تواند تاریخچه مشترک را بازنویسی کند؛ Working Tree محلی معمولاً ثابت می‌ماند.
+
+## تفاوت با فرمان‌های مشابه
+`--force` بدون شرط است؛ `--force-with-lease` محافظت بیشتری دارد اما جای هماهنگی تیم را نمی‌گیرد.
+
+## Troubleshooting
+اگر Push رد شد Fetch کن و گراف را ببین؛ کورکورانه Force Push نکن.
+
+## هشدارها و نکات ایمنی
+Force Push روی Branch مشترک می‌تواند Commit همکاران را از دسترس خارج کند.
+
+## تمرین عملی
+Branch آزمایشی را Push کن، upstream تنظیم کن و حذف Remote Branch را فقط در مخزن شخصی تمرین کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

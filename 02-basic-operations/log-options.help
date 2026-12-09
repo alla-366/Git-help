@@ -1,0 +1,39 @@
+# فیلترها و قالب‌های git log
+
+## کاربرد و مدل ذهنی
+`git log` تاریخچه قابل‌دسترسی از revision انتخابی را نمایش می‌دهد و بر اساس نویسنده، زمان، مسیر، پیام یا محتوای diff فیلتر می‌کند.
+
+## Syntax
+```bash
+git log --oneline --decorate --graph --all
+git log --author="Amir"
+git log --since="2 weeks ago"
+git log --grep="fix"
+git log -S"functionName" -- path/
+git log --follow -- file.txt
+git log --format="%h %ad %s" --date=short
+```
+
+## Options و رفتار دقیق
+`--all` همه refها؛ `--graph` گراف؛ `--decorate` نام refها؛ `--author` نویسنده؛ `--since/--until` زمان؛ `--grep` پیام؛ `-S` تغییر تعداد رشته؛ `-G` regex در diff؛ `--follow` پیگیری rename فایل.
+
+## مثال عملی
+با `git log -S'listen()' -- path/to/file` Commit معرفی‌کننده رشته را پیدا کن و با `git show` بخوان.
+
+## اثر بر وضعیت Repository
+فقط تاریخچه را می‌خواند؛ دامنه با revision و گزینه‌ها تغییر می‌کند.
+
+## تفاوت با فرمان‌های مشابه
+`--author` با `--committer` متفاوت است. `-S` تعداد رشته را دنبال می‌کند؛ `-G` خطوط diff مطابق regex را جست‌وجو می‌کند.
+
+## Troubleshooting
+اگر Commit پیدا نمی‌شود `--all`، مسیر و بازه زمانی را بررسی کن؛ شاید از ref فعلی قابل‌دسترسی نباشد.
+
+## هشدارها و نکات ایمنی
+خروجی log می‌تواند نام و ایمیل افراد را نشان دهد؛ بی‌دلیل عمومی منتشر نکن.
+
+## تمرین عملی
+یک Commit را با فیلتر author، پیام، زمان و `-S` پیدا کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

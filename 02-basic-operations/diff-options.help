@@ -1,0 +1,40 @@
+# گزینه‌های پیشرفته git diff
+
+## کاربرد و مدل ذهنی
+`git diff` اختلاف دو لایه یا دو revision را محاسبه می‌کند. انتخاب درست دو سمت مقایسه مهم است.
+
+## Syntax
+```bash
+git diff
+git diff --cached
+git diff HEAD
+git diff --stat
+git diff --name-only
+git diff --word-diff
+git diff --check
+git diff main...feature
+```
+
+## Options و رفتار دقیق
+`--cached/--staged` مقایسه Index با HEAD؛ `--stat` خلاصه؛ `--name-only` فقط نام؛ `--check` بررسی whitespace؛ `--word-diff` اختلاف واژه‌ای؛ `A...B` مقایسه B از Merge Base با A.
+
+## مثال عملی
+یک فایل را تغییر بده، Stage کن، دوباره تغییر بده و سه خروجی diff، cached و HEAD را مقایسه کن.
+
+## اثر بر وضعیت Repository
+فقط‌خواندنی است و وضعیت مخزن را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`A..B` و `A...B` در log و diff معنای یکسان ندارند؛ در diff سه‌نقطه‌ای Merge Base مبناست.
+
+## Troubleshooting
+اگر خروجی خالی است revision، مسیر و وضعیت Stage را بررسی کن. برای فایل باینری ابزار مناسب لازم است.
+
+## هشدارها و نکات ایمنی
+Patch ممکن است Secret را چاپ کند؛ پیش از ارسال خروجی، محتوای آن را بازبینی کن.
+
+## تمرین عملی
+از `--stat`، `--name-only` و `--check` روی یک تغییر آزمایشی استفاده کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

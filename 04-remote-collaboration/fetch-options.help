@@ -1,0 +1,37 @@
+# گزینه‌های git fetch
+
+## کاربرد و مدل ذهنی
+`git fetch` اشیاء و refهای Remote را دریافت می‌کند و معمولاً Branch فعلی را ادغام نمی‌کند؛ برای بررسی تغییرات سرور پیش از ادغام مناسب است.
+
+## Syntax
+```bash
+git fetch origin
+git fetch --all
+git fetch --prune origin
+git fetch --tags origin
+git fetch --depth=20 origin
+```
+
+## Options و رفتار دقیق
+`--all` همه Remoteها؛ `--prune` پاک‌کردن remote-tracking refهای حذف‌شده؛ `--tags` دریافت Tagها؛ `--depth` محدود کردن تاریخچه؛ refspec محدوده انتقال را مشخص می‌کند.
+
+## مثال عملی
+Fetch کن، سپس `git log HEAD..origin/main` و `git diff HEAD...origin/main` را پیش از Merge بررسی کن.
+
+## اثر بر وضعیت Repository
+Object Database و remote-tracking refs به‌روزرسانی می‌شوند؛ Branch جاری و Working Tree معمولاً تغییر نمی‌کنند.
+
+## تفاوت با فرمان‌های مشابه
+`fetch` دریافت می‌کند؛ `pull` معمولاً fetch به‌علاوه merge یا rebase است. `--prune` Branch محلی عادی را حذف نمی‌کند.
+
+## Troubleshooting
+اگر Branch Remote دیده نمی‌شود `git remote -v`، refspec و `git branch -r` را بررسی کن.
+
+## هشدارها و نکات ایمنی
+Remote ناشناس را بدون بررسی URL Fetch نکن.
+
+## تمرین عملی
+یک Remote Branch آزمایشی را حذف کن؛ قبل و بعد از `fetch --prune` وضعیت ref محلی را مقایسه کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

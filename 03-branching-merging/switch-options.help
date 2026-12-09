@@ -1,0 +1,38 @@
+# گزینه‌های git switch
+
+## کاربرد و مدل ذهنی
+`git switch` فرمان تخصصی جابه‌جایی Branch است و قصد را روشن‌تر از checkout قدیمی بیان می‌کند.
+
+## Syntax
+```bash
+git switch main
+git switch -c feature/api
+git switch -C feature/api
+git switch --track origin/feature/api
+git switch --detach <commit>
+git switch -
+```
+
+## Options و رفتار دقیق
+`-c` ایجاد و Switch؛ `-C` ایجاد یا بازتنظیم Branch و Switch؛ `--track` تنظیم upstream؛ `--detach` رفتن به Commit؛ `-` بازگشت به Branch قبلی.
+
+## مثال عملی
+یک Branch محلی از `origin/feature` با `--track` بساز و `git branch -vv` را بررسی کن.
+
+## اثر بر وضعیت Repository
+HEAD و گاهی Working Tree به هدف منتقل می‌شوند؛ تغییرات محلی ناسازگار ممکن است مانع شوند.
+
+## تفاوت با فرمان‌های مشابه
+`switch` برای Branch است؛ `restore` برای بازیابی فایل؛ `checkout` هر دو کاربرد را ترکیب می‌کرد.
+
+## Troubleshooting
+اگر Switch رد شد `git status` و فایل‌های تغییرکرده را بررسی کن؛ تغییرات را بی‌بررسی دور نریز.
+
+## هشدارها و نکات ایمنی
+`-C` می‌تواند Branch موجود را جابه‌جا کند؛ قبل از آن Commit فعلی را بررسی کن.
+
+## تمرین عملی
+با `-` بین دو Branch جابه‌جا شو و سپس Detached HEAD را آزمایش کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

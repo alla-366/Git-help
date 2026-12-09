@@ -1,0 +1,38 @@
+# گزینه‌ها و مدیریت git remote
+
+## کاربرد و مدل ذهنی
+`git remote` نام و URL مخزن‌های راه‌دور و mapping آن‌ها به refهای محلی را مدیریت می‌کند.
+
+## Syntax
+```bash
+git remote -v
+git remote add upstream <url>
+git remote rename old new
+git remote set-url origin <new-url>
+git remote get-url --all origin
+git remote remove old
+```
+
+## Options و رفتار دقیق
+`-v` URLها؛ `add` افزودن؛ `rename` تغییرنام؛ `set-url` تغییر URL؛ `get-url --all` نمایش URLها؛ `remove` حذف پیکربندی محلی.
+
+## مثال عملی
+در Fork workflow، origin و upstream را تعریف و URL هر دو را بررسی کن.
+
+## اثر بر وضعیت Repository
+پیکربندی `.git/config` و refهای مرتبط تغییر می‌کند؛ فایل‌های Working Tree ادغام نمی‌شوند.
+
+## تفاوت با فرمان‌های مشابه
+حذف Remote محلی به معنی حذف Repository روی GitHub نیست؛ فقط اتصال محلی را حذف می‌کند.
+
+## Troubleshooting
+اگر Push به مقصد اشتباه می‌رود `git remote -v` و `remote.<name>.pushurl` را بررسی کن.
+
+## هشدارها و نکات ایمنی
+پیش از Push مقصد را بررسی کن تا تغییرات به مخزن اشتباه نروند.
+
+## تمرین عملی
+یک Remote محلی staging اضافه، URL آن را تغییر و در پایان تنظیم محلی‌اش را حذف کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.
