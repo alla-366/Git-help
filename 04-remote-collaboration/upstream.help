@@ -1,0 +1,24 @@
+# Upstream و Tracking Branch
+
+## کاربرد و مدل ذهنی
+Upstream مشخص می‌کند Branch محلی با کدام Branch راه‌دور مرتبط است و رفتار پیش‌فرض Pull و Push را ساده می‌کند.
+
+## Syntax
+```bash
+git branch -vv
+git push -u origin feature/api
+git branch --set-upstream-to=origin/main main
+```
+
+## مثال و بررسی
+وضعیت Ahead و Behind را با `git status -sb` ببین.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+Upstream با Remote یکی نیست؛ هر Branch می‌تواند upstream متفاوتی داشته باشد.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

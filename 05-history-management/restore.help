@@ -1,0 +1,24 @@
+# git restore
+
+## کاربرد و مدل ذهنی
+فایل‌ها را در Working Tree یا Index از منبع مشخص بازیابی می‌کند و Branch فعلی را جابه‌جا نمی‌کند.
+
+## Syntax
+```bash
+git restore file.txt
+git restore --staged file.txt
+git restore --source=HEAD~1 file.txt
+```
+
+## مثال و بررسی
+بدون `--staged` معمولاً Working Tree هدف است؛ با آن Index هدف قرار می‌گیرد.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+بازیابی می‌تواند تغییرات فعلی را جایگزین کند؛ ابتدا diff را بررسی کن.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

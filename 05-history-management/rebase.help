@@ -1,0 +1,25 @@
+# git rebase
+
+## کاربرد و مدل ذهنی
+Commitهای یک شاخه را روی پایه جدید دوباره اعمال می‌کند و شناسه Commitهای بازنویسی‌شده تغییر می‌کند.
+
+## Syntax
+```bash
+git fetch origin
+git rebase origin/main
+git rebase --continue
+git rebase --abort
+```
+
+## مثال و بررسی
+در صورت Conflict حل و Stage کن، سپس Continue را اجرا کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+تاریخچه مشترک را بدون هماهنگی Rebase نکن.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

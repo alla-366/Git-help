@@ -1,0 +1,24 @@
+# git remote
+
+## کاربرد و مدل ذهنی
+اتصال‌های Repositoryهای راه‌دور را مدیریت می‌کند. `origin` فقط یک نام قراردادی رایج است.
+
+## Syntax
+```bash
+git remote -v
+git remote add upstream <url>
+git remote set-url origin <url>
+```
+
+## مثال و بررسی
+در Fork workflow معمولاً origin مخزن Fork و upstream مخزن اصلی است.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+URL را قبل از Push بررسی کن تا تغییرات به مقصد اشتباه نروند.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

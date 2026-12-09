@@ -1,0 +1,24 @@
+# git pull
+
+## کاربرد و مدل ذهنی
+معمولاً Fetch را انجام می‌دهد و سپس تغییرات Remote را با Branch فعلی ادغام یا Rebase می‌کند.
+
+## Syntax
+```bash
+git pull
+git pull --rebase origin main
+git pull --ff-only
+```
+
+## مثال و بررسی
+روش هماهنگ‌شده تیم را انتخاب کن و قبل از Pull تغییرات محلی را بررسی کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+رفتار Pull به تنظیمات و گزینه‌ها وابسته است و ممکن است Merge Commit بسازد.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

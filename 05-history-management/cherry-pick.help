@@ -1,0 +1,24 @@
+# git cherry-pick
+
+## کاربرد و مدل ذهنی
+تغییر Commit مشخص را روی Branch فعلی اعمال و Commit جدیدی ایجاد می‌کند.
+
+## Syntax
+```bash
+git cherry-pick <commit>
+git cherry-pick --no-commit <commit>
+git cherry-pick --abort
+```
+
+## مثال و بررسی
+برای انتقال یک Fix محدود بین Branchها کاربرد دارد.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+شناسه Commit جدید خواهد بود و ممکن است Conflict رخ دهد.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

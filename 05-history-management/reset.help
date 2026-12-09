@@ -1,0 +1,24 @@
+# git reset
+
+## کاربرد و مدل ذهنی
+HEAD یا Index را به وضعیت مشخصی می‌برد. حالت‌های soft، mixed و hard اثر متفاوتی بر Index و Working Tree دارند.
+
+## Syntax
+```bash
+git reset --soft HEAD~1
+git reset --mixed HEAD~1
+git reset --hard <commit>
+```
+
+## مثال و بررسی
+قبل از Reset، status و log را بررسی و در صورت نیاز Backup Branch بساز.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+`--hard` تغییرات محلی را دور می‌ریزد؛ فقط در Repository آزمایشی تمرین کن.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

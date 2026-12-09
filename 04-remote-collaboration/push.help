@@ -1,0 +1,24 @@
+# git push
+
+## کاربرد و مدل ذهنی
+Commitها و refهای محلی را به Remote می‌فرستد و Branch یا Tag راه‌دور را به‌روزرسانی می‌کند.
+
+## Syntax
+```bash
+git push -u origin feature/login
+git push origin main
+git push --tags
+```
+
+## مثال و بررسی
+برای Branch جدید، `-u` upstream را تنظیم می‌کند.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+Force Push تاریخچه Remote را بازنویسی می‌کند؛ بدون هماهنگی تیم انجام نده.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

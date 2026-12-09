@@ -1,0 +1,24 @@
+# git fetch
+
+## کاربرد و مدل ذهنی
+اشیاء و refهای جدید را از Remote دریافت و remote-tracking branchها را به‌روزرسانی می‌کند؛ معمولاً Branch فعلی را ادغام نمی‌کند.
+
+## Syntax
+```bash
+git fetch origin
+git fetch --all --prune
+git log HEAD..origin/main --oneline
+```
+
+## مثال و بررسی
+بعد از Fetch اختلاف را بررسی و سپس آگاهانه Merge یا Rebase کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+Fetch با Pull یکی نیست؛ Fetch مرحله دریافت است.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.

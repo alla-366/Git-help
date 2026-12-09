@@ -1,0 +1,23 @@
+# git revert
+
+## کاربرد و مدل ذهنی
+با ساخت Commit جدید، اثر Commit قبلی را معکوس می‌کند و تاریخچه موجود را حذف نمی‌کند.
+
+## Syntax
+```bash
+git revert <commit>
+git revert --no-edit HEAD
+```
+
+## مثال و بررسی
+برای Branchهای مشترک معمولاً از Reset مناسب‌تر است.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log` و `git diff` را بررسی کن.
+- پس از اجرا نتیجه را بازبینی و تست کن.
+
+## هشدارها
+ممکن است Conflict ایجاد شود؛ پس از حل، نتیجه را تست کن.
+
+## تمرین
+در Repository آزمایشی اجرا کن و اثر فرمان بر Working Tree، Index و Commit History را ثبت کن.
