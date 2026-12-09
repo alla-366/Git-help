@@ -1,0 +1,37 @@
+# Merge Strategies و Strategy Options
+
+## کاربرد و مدل ذهنی
+Git برای ادغام تاریخچه از Strategyهای مختلف استفاده می‌کند. انتخاب Strategy به ساختار تاریخچه و سیاست تیم وابسته است.
+
+## Syntax
+```bash
+git merge -s ort feature
+git merge -s ours topic
+git merge -X ours feature
+git merge --no-ff feature
+git merge --ff-only feature
+```
+
+## Options و رفتار دقیق
+`-s` الگوریتم ادغام؛ `-X` گزینه Strategy؛ `ort` Strategy رایج برای ادغام دو Branch؛ Strategy `ours` Tree شاخه فعلی را نگه می‌دارد؛ `-X ours` فقط هنگام حل Conflict سمت فعلی را ترجیح می‌دهد.
+
+## مثال عملی
+در دو مخزن آزمایشی دو Branch با Conflict بساز و تفاوت `-X ours` با `-s ours` را بررسی کن.
+
+## اثر بر وضعیت Repository
+Merge می‌تواند HEAD را Fast-forward کند یا Merge Commit بسازد؛ در Conflict Index چند stage دارد.
+
+## تفاوت با فرمان‌های مشابه
+`-s ours` با `-X ours` یکی نیست: اولی تغییرات طرف دیگر را در Tree نهایی کنار می‌گذارد؛ دومی فقط Conflictها را به نفع ours حل می‌کند.
+
+## Troubleshooting
+اگر Strategy نامعتبر است `git help merge` نسخه نصب‌شده را بررسی کن؛ نتیجه حل Conflict را تست کن.
+
+## هشدارها و نکات ایمنی
+Strategy `ours` ممکن است تغییرات Branch دیگر را عملاً نادیده بگیرد؛ فقط با قصد روشن استفاده کن.
+
+## تمرین عملی
+اثر `-X ours` و `-s ours` را در دو Repository disposable مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

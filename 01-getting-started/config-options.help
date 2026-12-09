@@ -1,0 +1,38 @@
+# گزینه‌ها و Scopeهای git config
+
+## کاربرد و مدل ذهنی
+`git config` تنظیمات Git را از چند سطح می‌خواند و می‌نویسد. فهم Scope و اولویت آن‌ها برای عیب‌یابی رفتار متفاوت بین پروژه‌ها ضروری است.
+
+## Syntax
+```bash
+git config --list --show-origin
+git config --global user.name "Name"
+git config --local pull.rebase true
+git config --show-origin --get core.editor
+git config --unset --global alias.old
+git config --edit --global
+```
+
+## Options و رفتار دقیق
+Scopeها شامل system، global، local، worktree و command هستند؛ معمولاً تنظیمات خاص‌تر بر عمومی‌تر اولویت دارند. `--show-origin` منبع تنظیم را نشان می‌دهد؛ `--get-all` همه مقدارها را می‌خواند؛ `--replace-all` مقدارها را جایگزین می‌کند.
+
+## مثال عملی
+برای یک Repository مقدار `pull.rebase` محلی تعیین کن و با `--show-origin` ثابت کن از کجا خوانده می‌شود.
+
+## اثر بر وضعیت Repository
+تنظیمات Git را تغییر می‌دهد، نه Working Tree یا Commitها را.
+
+## تفاوت با فرمان‌های مشابه
+`--global` برای کاربر است؛ `--local` فقط Repository؛ تنظیم command با `-c key=value` فقط همان اجرای Git را تحت تأثیر قرار می‌دهد.
+
+## Troubleshooting
+اگر تنظیم اثر ندارد، `git config --list --show-origin --show-scope` را بررسی کن و مقدارهای تکراری را پیدا کن.
+
+## هشدارها و نکات ایمنی
+Token و Password را در config ذخیره نکن؛ config ممکن است در فایل متنی قابل خواندن باشد.
+
+## تمرین عملی
+برای یک کلید در سه Scope مقدار تعیین کن و اولویت و منبع مقدار نهایی را بررسی کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

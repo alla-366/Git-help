@@ -1,0 +1,37 @@
+# گزینه‌های git cat-file
+
+## کاربرد و مدل ذهنی
+`git cat-file` نوع، اندازه و محتوای Object را از Object Database می‌خواند و ابزار اصلی مشاهده internals است.
+
+## Syntax
+```bash
+git cat-file -t HEAD
+git cat-file -s HEAD
+git cat-file -p HEAD
+git cat-file blob <sha>
+git cat-file --batch
+```
+
+## Options و رفتار دقیق
+`-t` نوع Object؛ `-s` اندازه؛ `-p` محتوای قابل‌نمایش؛ نوع صریح مانند blob؛ `--batch` پردازش چند Object از stdin.
+
+## مثال عملی
+نوع HEAD، Tree مربوط به Commit و Blob یک فایل را جداگانه بررسی کن.
+
+## اثر بر وضعیت Repository
+فقط‌خواندنی است و Object Database را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`show` رابط سطح‌بالاتر و مناسب‌تر برای کار روزمره است؛ `cat-file` ساختار Object را مستقیم نشان می‌دهد.
+
+## Troubleshooting
+اگر Object پیدا نمی‌شود SHA، Repository و وجود Object در مخزن را بررسی کن.
+
+## هشدارها و نکات ایمنی
+محتوای Object ممکن است باینری یا محرمانه باشد؛ خروجی را بی‌احتیاط در ترمینال یا لاگ چاپ نکن.
+
+## تمرین عملی
+یک Commit را به Tree و سپس Blobهای آن دنبال کن و نوع هر Object را ثبت کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

@@ -1,0 +1,36 @@
+# گزینه‌های git archive
+
+## کاربرد و مدل ذهنی
+`git archive` snapshot فایل‌های یک Tree یا Commit را بدون پوشه `.git` و تاریخچه کامل در قالب آرشیو تولید می‌کند.
+
+## Syntax
+```bash
+git archive --format=zip --output=source.zip HEAD
+git archive --format=tar HEAD > source.tar
+git archive --prefix=project/ HEAD
+git archive --remote=<url> --format=tar HEAD
+```
+
+## Options و رفتار دقیق
+`--format` قالب خروجی؛ `--output` مسیر فایل؛ `--prefix` پیشوند مسیرها؛ `--remote` درخواست آرشیو از سرویس پشتیبان remote archive.
+
+## مثال عملی
+از یک Tag آرشیو بساز و فهرست فایل‌ها را با snapshot همان Tag مقایسه کن.
+
+## اثر بر وضعیت Repository
+فایل آرشیو تولید می‌کند؛ Repository و تاریخچه را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+Archive شامل snapshot است، نه metadata و تاریخچه Git؛ برای انتقال تاریخچه از bundle استفاده کن.
+
+## Troubleshooting
+اگر فایل‌های مورد انتظار نیستند revision و attributes مانند export-ignore را بررسی کن.
+
+## هشدارها و نکات ایمنی
+Archive جایگزین Backup کامل Repository نیست؛ فایل‌های خارج از Tree را هم شامل نمی‌شود.
+
+## تمرین عملی
+از Tag نسخه Release یک ZIP بساز و محتوای آن را بررسی کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

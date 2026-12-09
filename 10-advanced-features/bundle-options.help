@@ -1,0 +1,37 @@
+# گزینه‌های git bundle
+
+## کاربرد و مدل ذهنی
+`git bundle` اشیاء و refهای Git را در یک فایل قابل انتقال بسته‌بندی می‌کند؛ برای انتقال Repository بدون اتصال شبکه مفید است.
+
+## Syntax
+```bash
+git bundle create repo.bundle --all
+git bundle verify repo.bundle
+git bundle list-heads repo.bundle
+git bundle create update.bundle main ^base-tag
+git clone repo.bundle repo-copy
+```
+
+## Options و رفتار دقیق
+`create` ساخت Bundle؛ `verify` بررسی سازگاری؛ `list-heads` نمایش refهای داخل Bundle؛ revision exclusions محدوده اشیاء را محدود می‌کنند.
+
+## مثال عملی
+یک Bundle کامل بساز، verify کن، در مسیر جدا Clone کن و refها را با مبدأ مقایسه کن.
+
+## اثر بر وضعیت Repository
+فایل Bundle تولید می‌کند؛ Repository مبدأ تغییر نمی‌کند.
+
+## تفاوت با فرمان‌های مشابه
+Bundle تاریخچه و اشیاء Git را منتقل می‌کند؛ Archive فقط فایل‌های snapshot را می‌دهد.
+
+## Troubleshooting
+اگر verify شکست خورد، سلامت فایل و وابستگی به prerequisiteها را بررسی کن.
+
+## هشدارها و نکات ایمنی
+Bundle فقط refها و اشیای قابل‌دسترسی انتخاب‌شده را منتقل می‌کند؛ Bundle ناقص را جایگزین Backup نکن.
+
+## تمرین عملی
+یک Bundle کامل و یک Bundle افزایشی بساز و تفاوتشان را توضیح بده.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

@@ -1,0 +1,39 @@
+# git apply و git am
+
+## کاربرد و مدل ذهنی
+`git apply` Patch را روی فایل‌ها اعمال می‌کند؛ `git am` Patchهای قالب ایمیلی تولیدشده توسط format-patch را به Commit تبدیل می‌کند.
+
+## Syntax
+```bash
+git apply --check change.patch
+git apply change.patch
+git apply --reverse change.patch
+git format-patch -1 HEAD
+git am 0001-change.patch
+git am --continue
+git am --abort
+```
+
+## Options و رفتار دقیق
+`--check` امکان اعمال را بررسی می‌کند؛ `--reverse` جهت Patch را معکوس می‌کند؛ `--3way` در صورت امکان از merge سه‌طرفه کمک می‌گیرد؛ `am --continue/--abort` جریان اعمال Commitها را مدیریت می‌کند.
+
+## مثال عملی
+یک Patch از Clone اول بساز و در Clone دوم با `apply --check` بررسی و سپس اعمال کن؛ format-patch را با `am` جداگانه تمرین کن.
+
+## اثر بر وضعیت Repository
+`git apply` معمولاً Working Tree را تغییر می‌دهد؛ `git am` Commit می‌سازد و metadata نویسنده را حفظ می‌کند.
+
+## تفاوت با فرمان‌های مشابه
+`apply` صرفاً Patch را روی فایل‌ها اعمال می‌کند؛ `am` Patch ایمیلی را به Commit تبدیل می‌کند.
+
+## Troubleshooting
+اگر Patch اعمال نمی‌شود، پایه فایل‌ها را بررسی کن؛ برای Patchهای مبتنی بر Commit از `git am` استفاده کن.
+
+## هشدارها و نکات ایمنی
+Patch ممکن است Secret یا اطلاعات داخلی داشته باشد؛ پیش از ارسال محتوای آن را بازبینی کن.
+
+## تمرین عملی
+یک Patch بساز، در Clone دوم اعمال کن و تغییر نهایی را با diff مبدا مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

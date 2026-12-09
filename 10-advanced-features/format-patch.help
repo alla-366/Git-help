@@ -1,0 +1,37 @@
+# git format-patch
+
+## کاربرد و مدل ذهنی
+`git format-patch` هر Commit را به Patch متنی با metadata مناسب ارسال ایمیلی تبدیل می‌کند؛ برای گردش‌کارهای مبتنی بر ارسال Patch کاربرد دارد.
+
+## Syntax
+```bash
+git format-patch -1 HEAD
+git format-patch -3
+git format-patch main..feature
+git format-patch --stdout -1 HEAD
+git format-patch --cover-letter main..feature
+```
+
+## Options و رفتار دقیق
+`-1` یک Commit؛ عدد n آخرین n Commit؛ `A..B` Commitهای قابل‌دسترسی از B و نه A؛ `--stdout` خروجی به stdout؛ `--cover-letter` نامه معرفی مجموعه Patchها.
+
+## مثال عملی
+برای سه Commit یک مجموعه Patch بساز و فایل‌های خروجی را بررسی کن؛ در مقصد آزمایشی با `git am` اعمال کن.
+
+## اثر بر وضعیت Repository
+فایل Patch می‌سازد و تاریخچه Repository مبدأ را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git diff` تغییر فایل‌ها را می‌سازد؛ `format-patch` هر Commit را همراه metadata به قالب ایمیلی تبدیل می‌کند.
+
+## Troubleshooting
+اگر Patchها ناقص‌اند revision range و Merge Commitها را بررسی کن؛ format-patch برای هر نوع تاریخچه مناسب نیست.
+
+## هشدارها و نکات ایمنی
+فایل Patch را پیش از ارسال از نظر Secret، مسیرهای داخلی و اطلاعات شخصی بررسی کن.
+
+## تمرین عملی
+از دو Commit آزمایشی format-patch بساز و در Clone جداگانه با am اعمال کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

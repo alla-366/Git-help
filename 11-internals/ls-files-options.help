@@ -1,0 +1,38 @@
+# گزینه‌های git ls-files
+
+## کاربرد و مدل ذهنی
+`git ls-files` فهرست فایل‌های ثبت‌شده در Index و وضعیت‌های مرتبط را نمایش می‌دهد؛ برای اسکریپت و عیب‌یابی staging مفید است.
+
+## Syntax
+```bash
+git ls-files
+git ls-files --stage
+git ls-files --others --exclude-standard
+git ls-files --deleted
+git ls-files --modified
+git ls-files -s
+```
+
+## Options و رفتار دقیق
+`--stage/-s` mode و Object ID؛ `--others` فایل‌های untracked؛ `--exclude-standard` قواعد ignore؛ `--deleted` حذف‌شده‌ها؛ `--modified` فایل‌های تغییرکرده نسبت به Index.
+
+## مثال عملی
+فایلی را Stage کن و خروجی ls-files را با و بدون `--stage` مقایسه کن.
+
+## اثر بر وضعیت Repository
+فقط Index و فایل‌های مرتبط را می‌خواند؛ تغییری ایجاد نمی‌کند.
+
+## تفاوت با فرمان‌های مشابه
+`ls-files` Index را می‌بیند؛ `ls-tree` ساختار snapshot یک Tree یا Commit را نشان می‌دهد.
+
+## Troubleshooting
+اگر فایل در خروجی نیست، بررسی کن tracked باشد یا در Index قرار گرفته باشد.
+
+## هشدارها و نکات ایمنی
+خروجی ممکن است مسیرهای دارای فاصله یا newline داشته باشد؛ برای اسکریپت از گزینه‌های NUL مانند `-z` استفاده کن.
+
+## تمرین عملی
+فایل‌های staged، untracked و deleted بساز و با گزینه‌های مناسب فهرست کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

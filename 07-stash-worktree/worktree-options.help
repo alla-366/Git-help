@@ -1,0 +1,39 @@
+# گزینه‌های git worktree
+
+## کاربرد و مدل ذهنی
+`git worktree` چند Working Tree متصل به یک Repository را مدیریت می‌کند؛ برای کار هم‌زمان روی Branchهای مختلف بدون Clone کامل مفید است.
+
+## Syntax
+```bash
+git worktree list
+git worktree add ../hotfix hotfix
+git worktree add -b feature-x ../feature-x main
+git worktree lock ../release
+git worktree unlock ../release
+git worktree remove ../hotfix
+git worktree prune
+```
+
+## Options و رفتار دقیق
+`list` نمایش Worktreeها؛ `add` افزودن؛ `-b` ساخت Branch؛ `lock/unlock` جلوگیری از prune خودکار؛ `remove` حذف Worktree؛ `prune` پاک‌سازی metadataهای Worktree مفقود.
+
+## مثال عملی
+یک Worktree در مسیر sibling بساز، در آن Branch جدا را checkout کن و پس از پایان remove کن.
+
+## اثر بر وضعیت Repository
+فایل‌های Working Tree جداگانه ایجاد می‌شوند اما Object Database و Repository مشترک است.
+
+## تفاوت با فرمان‌های مشابه
+Worktree از Clone مستقل سبک‌تر است؛ Branch معمولاً نمی‌تواند هم‌زمان در چند Worktree checkout شود.
+
+## Troubleshooting
+اگر Branch مشغول است، `git worktree list` را بررسی کن؛ Worktree را با حذف دستی پوشه رها نکن و metadata را prune کن.
+
+## هشدارها و نکات ایمنی
+`remove` فایل‌های Worktree انتخابی را حذف می‌کند؛ پیش از آن تغییرات را بررسی کن.
+
+## تمرین عملی
+هم‌زمان در دو Worktree روی دو Branch کار کن و تفاوت وضعیت هرکدام را ببین.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

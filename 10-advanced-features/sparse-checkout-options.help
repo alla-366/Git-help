@@ -1,0 +1,37 @@
+# گزینه‌های git sparse-checkout
+
+## کاربرد و مدل ذهنی
+`git sparse-checkout` فقط بخشی از مسیرهای Repository را در Working Tree materialize می‌کند؛ برای Monorepoهای بزرگ کاربرد دارد.
+
+## Syntax
+```bash
+git sparse-checkout init --cone
+git sparse-checkout set src docs
+git sparse-checkout add services/api
+git sparse-checkout list
+git sparse-checkout disable
+```
+
+## Options و رفتار دقیق
+`init --cone` الگوی ساده و کارآمد؛ `set` جایگزینی مجموعه مسیرها؛ `add` افزودن مسیر؛ `list` نمایش؛ `disable` غیرفعال‌سازی و بازگرداندن نمای کامل.
+
+## مثال عملی
+در Clone آزمایشی فقط `src` و `docs` را نگه دار؛ سپس مسیر دیگری اضافه و فهرست را بررسی کن.
+
+## اثر بر وضعیت Repository
+Working Tree محدود می‌شود؛ داده و تاریخچه Repository به‌طور کلی حذف نمی‌شود.
+
+## تفاوت با فرمان‌های مشابه
+Sparse checkout با shallow clone متفاوت است؛ اولی مسیرهای Working Tree را محدود می‌کند، دومی عمق تاریخچه را.
+
+## Troubleshooting
+اگر فایل مورد انتظار دیده نمی‌شود `git sparse-checkout list` را بررسی کن؛ شاید خارج از الگوی فعال باشد.
+
+## هشدارها و نکات ایمنی
+فایل‌ها از Repository حذف نمی‌شوند؛ صرفاً در Working Tree حاضر نیستند.
+
+## تمرین عملی
+در یک Monorepo آزمایشی sparse set و add را تمرین کن و سپس disable کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.
