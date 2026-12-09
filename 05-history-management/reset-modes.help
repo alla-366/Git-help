@@ -1,0 +1,37 @@
+# تفاوت حالت‌های git reset
+
+## کاربرد و مدل ذهنی
+`git reset` در حالت‌های مختلف HEAD، Index و Working Tree را نسبت به Commit هدف جابه‌جا یا هم‌تراز می‌کند. فهم این سه لایه برای جلوگیری از از دست رفتن تغییرات ضروری است.
+
+## Syntax
+```bash
+git reset --soft HEAD~1
+git reset --mixed HEAD~1
+git reset --hard HEAD~1
+git reset <path>
+git reset --patch
+```
+
+## Options و رفتار دقیق
+`--soft` فقط HEAD؛ `--mixed` HEAD و Index؛ `--hard` هر سه لایه؛ reset مسیر فقط Index را از Tree هدف به‌روزرسانی می‌کند؛ `-p` انتخاب تعاملی hunk.
+
+## مثال عملی
+در Cloneهای آزمایشی جداگانه یک Commit و تغییر staged/unstaged بساز و هر mode را بررسی کن.
+
+## اثر بر وضعیت Repository
+Soft تغییرات را در Index نگه می‌دارد؛ Mixed آن‌ها را از Stage خارج می‌کند؛ Hard تغییرات tracked را در Working Tree دور می‌ریزد.
+
+## تفاوت با فرمان‌های مشابه
+برای بازیابی فایل از `restore` واضح‌تر است؛ برای معکوس‌کردن Commit منتشرشده معمولاً `revert` امن‌تر است.
+
+## Troubleshooting
+اگر Commit گم‌شده به نظر می‌رسد `git reflog` را بررسی کن و در صورت نیاز ref پشتیبان بساز.
+
+## هشدارها و نکات ایمنی
+`--hard` مخرب است و ممکن است داده محلی را از بین ببرد؛ فقط در مخزن آزمایشی اجرا شود.
+
+## تمرین عملی
+اثر soft، mixed و hard را روی HEAD، staged diff و unstaged diff ثبت کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

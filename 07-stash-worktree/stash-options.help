@@ -1,0 +1,39 @@
+# گزینه‌های git stash
+
+## کاربرد و مدل ذهنی
+`git stash` تغییرات محلی را موقتاً کنار می‌گذارد تا بتوانی بدون Commit کردن آن‌ها روی کار دیگری بروی.
+
+## Syntax
+```bash
+git stash push -m "message"
+git stash push -u -m "with untracked"
+git stash push -a -m "include ignored"
+git stash list
+git stash apply stash@{0}
+git stash pop
+git stash drop stash@{0}
+```
+
+## Options و رفتار دقیق
+`-u` فایل‌های untracked؛ `-a` untracked و ignored؛ `-p` انتخاب بخشی؛ `apply` بازیابی و نگه‌داشتن؛ `pop` بازیابی و حذف در صورت موفقیت؛ `drop` حذف یک مورد؛ `clear` حذف همه.
+
+## مثال عملی
+فایل tracked و untracked بساز؛ stash معمولی و سپس `-u` را در دو مرحله مقایسه کن.
+
+## اثر بر وضعیت Repository
+تغییرات از Working Tree و Index کنار می‌روند و در stash ref ذخیره می‌شوند؛ Apply/Pop ممکن است Conflict بسازد.
+
+## تفاوت با فرمان‌های مشابه
+Stash برای کار موقت است؛ Branch یا Commit برای کار ماندگار و قابل اشتراک مناسب‌تر است.
+
+## Troubleshooting
+اگر Pop Conflict داد، تغییرات را حل کن؛ stash را تا اطمینان از بازیابی موفق حذف نکن.
+
+## هشدارها و نکات ایمنی
+`stash clear` همه موارد را حذف می‌کند؛ پیش از آن فهرست و محتوای stashها را بررسی کن.
+
+## تمرین عملی
+تغییر tracked، untracked و ignored بساز و رفتار stash بدون گزینه، `-u` و `-a` را مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

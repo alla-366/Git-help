@@ -1,0 +1,38 @@
+# گزینه‌ها و گردش‌کار git bisect
+
+## کاربرد و مدل ذهنی
+`git bisect` با جست‌وجوی دودویی Commitی را پیدا می‌کند که رفتار خوب را به بد تبدیل کرده است.
+
+## Syntax
+```bash
+git bisect start
+git bisect bad
+git bisect good <known-good>
+git bisect run ./test-script
+git bisect log
+git bisect reset
+```
+
+## Options و رفتار دقیق
+`start` آغاز؛ `good` و `bad` مرزها؛ `skip` برای Commit غیرقابل‌تست؛ `run` اجرای اسکریپت؛ `log` ثبت مراحل؛ `replay` بازاجرای گزارش؛ `reset` پایان و بازگشت.
+
+## مثال عملی
+اسکریپت تست باید exit code صفر برای good، یک تا 127 به‌جز 125 برای bad و 125 برای skip برگرداند.
+
+## اثر بر وضعیت Repository
+Git در هر مرحله HEAD را به Commit میانی منتقل می‌کند؛ Branchهای عادی معمولاً جابه‌جا نمی‌شوند.
+
+## تفاوت با فرمان‌های مشابه
+`blame` آخرین تغییر خط را نشان می‌دهد؛ `bisect` محدوده Commitها را برای یافتن Regression نصف می‌کند.
+
+## Troubleshooting
+اگر تست flaky یا وابسته به سرویس بیرونی است نتیجه قابل اعتماد نیست؛ تست را deterministic کن و در پایان reset کن.
+
+## هشدارها و نکات ایمنی
+در طول bisect روی Working Tree تغییر دستی نده؛ ممکن است تست نتیجه Commit را منعکس نکند.
+
+## تمرین عملی
+یک باگ عمدی در تاریخچه آزمایشی بساز و با تست خودکار Commit معرفی‌کننده را پیدا کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

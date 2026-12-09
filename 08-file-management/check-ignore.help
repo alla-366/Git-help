@@ -1,0 +1,35 @@
+# git check-ignore
+
+## کاربرد و مدل ذهنی
+نشان می‌دهد کدام الگوی ignore یک مسیر را نادیده می‌گیرد و الگو از کدام فایل یا منبع آمده است.
+
+## Syntax
+```bash
+git check-ignore -v build/
+git check-ignore -n -v file.log
+git check-ignore --no-index tracked.txt
+```
+
+## Options و رفتار دقیق
+`-v` فایل، خط و pattern؛ `-n` خروجی برای مسیرهای بدون match؛ `--no-index` بررسی حتی برای فایل tracked؛ `-q` فقط نتیجه موفق/ناموفق.
+
+## مثال عملی
+یک الگوی عمومی و یک negation در `.gitignore` بساز و ترتیب و نتیجه match را بررسی کن.
+
+## اثر بر وضعیت Repository
+فقط قواعد ignore را ارزیابی می‌کند و Index یا Working Tree را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git status --ignored` فایل‌های ignored را فهرست می‌کند؛ `check-ignore -v` علت ignore شدن یک مسیر را پیدا می‌کند.
+
+## Troubleshooting
+اگر فایل tracked است، ignore آن را پنهان نمی‌کند؛ برای خارج کردن از Index از `git rm --cached` استفاده کن.
+
+## هشدارها و نکات ایمنی
+الگوی عمومی ممکن است فایل‌های لازم را پنهان کند؛ الگو را محدود و آزمایش کن.
+
+## تمرین عملی
+برای سه مسیر مختلف الگوی ignore تعریف و علت match یا عدم match را با `-v` استخراج کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

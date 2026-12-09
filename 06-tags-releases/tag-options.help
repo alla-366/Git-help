@@ -1,0 +1,38 @@
+# گزینه‌های git tag
+
+## کاربرد و مدل ذهنی
+Tag یک ref برای نام‌گذاری Commit مشخص است. Tagهای Annotated پیام و metadata دارند و برای نسخه‌های منتشرشده مناسب‌اند.
+
+## Syntax
+```bash
+git tag
+git tag -l "v1.*"
+git tag -a v2.0.0 -m "Release 2.0.0"
+git tag -s v2.0.0 -m "Signed release"
+git tag -d v1.0.0
+git push origin v2.0.0
+```
+
+## Options و رفتار دقیق
+`-a` Annotated؛ `-s` امضاشده؛ `-m` پیام؛ `-f` جابه‌جایی Tag موجود؛ `-d` حذف محلی؛ `-l` فهرست؛ `-v` اعتبارسنجی امضا.
+
+## مثال عملی
+یک Lightweight و یک Annotated Tag بساز و نوع Object را با `git cat-file -t` مقایسه کن.
+
+## اثر بر وضعیت Repository
+Tag ref ایجاد یا حذف می‌کند؛ Working Tree و Branch جاری را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+Lightweight metadata ندارد؛ Annotated یک Tag Object مستقل دارد. Tag با Push Branchها لزوماً منتقل نمی‌شود.
+
+## Troubleshooting
+اگر Tag به Commit اشتباه اشاره می‌کند `git show-ref --tags` و `git show <tag>` را بررسی کن.
+
+## هشدارها و نکات ایمنی
+Tag نسخه منتشرشده را بدون هماهنگی Force Update یا حذف نکن.
+
+## تمرین عملی
+Tag سبک و Annotated بساز و خروجی `git show` و `cat-file -t` را مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

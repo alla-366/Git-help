@@ -1,0 +1,38 @@
+# گزینه‌های git rebase
+
+## کاربرد و مدل ذهنی
+`git rebase` Commitهای شاخه جاری را دوباره روی پایه جدید اعمال می‌کند؛ شناسه Commitهای بازنویسی‌شده تغییر می‌کند.
+
+## Syntax
+```bash
+git rebase main
+git rebase --onto main old-base feature
+git rebase --continue
+git rebase --skip
+git rebase --abort
+git rebase --autostash main
+```
+
+## Options و رفتار دقیق
+`--onto` پایه و محدوده انتقال؛ `--continue` ادامه پس از Conflict؛ `--skip` حذف Commit جاری از فرایند؛ `--abort` بازگشت؛ `--autostash` تغییرات محلی را موقتاً stash می‌کند.
+
+## مثال عملی
+Branch feature را روی main به‌روز کن؛ پس از حل Conflict فایل را Stage و Continue کن.
+
+## اثر بر وضعیت Repository
+Commitها بازسازی می‌شوند؛ HEAD و تاریخچه Branch تغییر می‌کند و SHAها عوض می‌شوند.
+
+## تفاوت با فرمان‌های مشابه
+Rebase تاریخچه را خطی می‌کند؛ Merge رابطه ادغام را با حفظ Commitهای اصلی ثبت می‌کند.
+
+## Troubleshooting
+برای Conflict از `git status` و diff استفاده کن؛ اگر وضعیت نامطمئن شد Abort کن و دوباره بررسی کن.
+
+## هشدارها و نکات ایمنی
+روی Branch منتشرشده و مشترک بدون هماهنگی Rebase نکن.
+
+## تمرین عملی
+Branch سه‌Commitی بساز و rebase تعاملی را برای reword و squash تمرین کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

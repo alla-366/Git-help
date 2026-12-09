@@ -1,0 +1,38 @@
+# گزینه‌های git clean
+
+## کاربرد و مدل ذهنی
+`git clean` فایل‌ها و دایرکتوری‌های untracked را حذف می‌کند. این فرمان با reset متفاوت است و فایل‌های untracked را هدف می‌گیرد.
+
+## Syntax
+```bash
+git clean -n
+git clean -nd
+git clean -i
+git clean -f
+git clean -fd
+git clean -fdX
+```
+
+## Options و رفتار دقیق
+`-n` Dry-run؛ `-d` دایرکتوری‌ها؛ `-i` تعاملی؛ `-f` تأیید اجباری؛ `-x` شامل ignoredها؛ `-X` فقط ignoredها. برای nested repository ممکن است تأیید قوی‌تری لازم باشد.
+
+## مثال عملی
+ابتدا `git clean -nd` را اجرا و فهرست را بخوان؛ فقط در مخزن disposable حذف را انجام بده.
+
+## اثر بر وضعیت Repository
+فایل‌های untracked را از دیسک حذف می‌کند؛ Commitها و فایل‌های tracked را هدف نمی‌گیرد.
+
+## تفاوت با فرمان‌های مشابه
+`reset --hard` تغییرات tracked را دور می‌ریزد؛ `clean` فایل‌های untracked را حذف می‌کند.
+
+## Troubleshooting
+اگر فایل حذف نمی‌شود بررسی کن ignored یا nested repository است؛ گزینه‌های قوی‌تر را بی‌دلیل استفاده نکن.
+
+## هشدارها و نکات ایمنی
+`git clean -fdx` می‌تواند build output و فایل‌های محلی ignored را حذف کند؛ برگشت ساده ندارد.
+
+## تمرین عملی
+در مخزن آزمایشی فایل untracked و ignored بساز؛ خروجی `-n`، `-X` و `-x` را مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

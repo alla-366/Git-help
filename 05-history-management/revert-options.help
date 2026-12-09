@@ -1,0 +1,36 @@
+# گزینه‌های git revert
+
+## کاربرد و مدل ذهنی
+`git revert` Commit جدیدی می‌سازد که تغییر Commit هدف را معکوس می‌کند؛ تاریخچه قبلی را حذف یا جابه‌جا نمی‌کند.
+
+## Syntax
+```bash
+git revert <commit>
+git revert --no-edit <commit>
+git revert --no-commit <commit>
+git revert -m 1 <merge-commit>
+```
+
+## Options و رفتار دقیق
+`--no-edit` پیام پیش‌فرض؛ `--no-commit` تغییر را بدون ساخت Commit اعمال می‌کند؛ `-m` والد اصلی Merge Commit را مشخص می‌کند.
+
+## مثال عملی
+یک Commit آزمایشی را Revert کن و با `git show` آن را بررسی کن؛ تفاوتش با Reset را در گراف توضیح بده.
+
+## اثر بر وضعیت Repository
+حالت معمول Commit جدید می‌سازد؛ `--no-commit` تغییرات را در Index و Working Tree باقی می‌گذارد.
+
+## تفاوت با فرمان‌های مشابه
+Revert برای تاریخچه مشترک مناسب‌تر از Reset است؛ Revert یک Merge نیازمند تعیین mainline است.
+
+## Troubleshooting
+در Conflict، `git status`، حل فایل‌ها، Stage و `git revert --continue`؛ برای لغو `git revert --abort`.
+
+## هشدارها و نکات ایمنی
+والد اشتباه با `-m` نتیجه معکوس غیرمنتظره می‌دهد؛ گراف Merge را قبل از کار بررسی کن.
+
+## تمرین عملی
+یک Merge Commit آزمایشی بساز و با والد mainline آن را Revert کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.
