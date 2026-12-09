@@ -1,0 +1,23 @@
+# git checkout
+
+## کاربرد و مدل ذهنی
+فرمان قدیمی‌تر و چندمنظوره برای Switch بین Branchها یا بازیابی فایل‌هاست.
+
+## Syntax
+```bash
+git checkout main
+git checkout -b feature/api
+```
+
+## مثال و بررسی
+در پروژه‌های قدیمی با این فرمان زیاد مواجه می‌شوی.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+در دستورهای جدید معمولاً `switch` و `restore` معنای روشن‌تری دارند.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

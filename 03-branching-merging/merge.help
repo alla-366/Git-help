@@ -1,0 +1,24 @@
+# git merge
+
+## کاربرد و مدل ذهنی
+تاریخچه Branch دیگر را در Branch فعلی ادغام می‌کند؛ بسته به گراف ممکن است Fast-forward یا Merge Commit بسازد.
+
+## Syntax
+```bash
+git switch main
+git merge feature/api
+git merge --no-ff feature/api
+```
+
+## مثال و بررسی
+پس از ادغام، گراف Commitها و تست‌ها را بررسی کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+در صورت Conflict فایل‌ها را حل و Stage کن؛ تغییرات را بدون بررسی دور نریز.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

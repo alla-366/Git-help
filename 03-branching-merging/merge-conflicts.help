@@ -1,0 +1,24 @@
+# Merge Conflict
+
+## کاربرد و مدل ذهنی
+Conflict زمانی رخ می‌دهد که Git نتواند تغییرات دو طرف را خودکار ترکیب کند و تصمیم انسانی لازم باشد.
+
+## Syntax
+```bash
+git status
+git diff --name-only --diff-filter=U
+git mergetool
+```
+
+## مثال و بررسی
+منطق هر دو تغییر را بررسی، نسخه نهایی را بساز، سپس Stage و تست کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+حذف markerها به‌تنهایی حل Conflict نیست؛ نتیجه باید از نظر منطقی درست باشد.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

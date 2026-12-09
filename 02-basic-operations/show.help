@@ -1,0 +1,24 @@
+# git show
+
+## کاربرد و مدل ذهنی
+اطلاعات Commit یا Object را نمایش می‌دهد؛ برای Commit معمولاً metadata و patch را نشان می‌دهد.
+
+## Syntax
+```bash
+git show
+git show --stat HEAD
+git show HEAD~1:README.md
+```
+
+## مثال و بررسی
+برای دیدن نسخه قدیمی فایل از `revision:path` استفاده کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+`git show` و `git log -p` هدف و دامنه متفاوتی دارند.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

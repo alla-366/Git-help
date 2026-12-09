@@ -1,0 +1,23 @@
+# git commit
+
+## کاربرد و مدل ذهنی
+محتوای Index را به Commit تبدیل می‌کند. پیام Commit باید تغییر را روشن و مختصر بیان کند.
+
+## Syntax
+```bash
+git commit -m "Add deployment guide"
+git commit --amend
+```
+
+## مثال و بررسی
+پیش از Commit، staged diff را مرور کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+`--amend` شناسه Commit را عوض می‌کند؛ در تاریخچه مشترک با احتیاط استفاده شود.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

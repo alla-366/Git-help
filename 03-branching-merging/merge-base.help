@@ -1,0 +1,23 @@
+# git merge-base
+
+## کاربرد و مدل ذهنی
+جد مشترک دو Commit یا Branch را پیدا می‌کند و برای تحلیل Merge و ancestry مفید است.
+
+## Syntax
+```bash
+git merge-base main feature
+git merge-base --is-ancestor main feature
+```
+
+## مثال و بررسی
+با `--is-ancestor` رابطه ancestry را در اسکریپت بررسی کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+Merge Base بر اساس گراف والدها تعیین می‌شود، نه صرفاً زمان تقویمی.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

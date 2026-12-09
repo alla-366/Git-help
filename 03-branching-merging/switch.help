@@ -1,0 +1,24 @@
+# git switch
+
+## کاربرد و مدل ذهنی
+برای جابه‌جایی بین Branchها یا ساخت و انتخاب Branch جدید استفاده می‌شود.
+
+## Syntax
+```bash
+git switch main
+git switch -c feature/api
+git switch --detach <commit>
+```
+
+## مثال و بررسی
+برای ایجاد Branch و رفتن به آن از `-c` استفاده کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+تغییرات محلی ممکن است مانع Switch شوند؛ قبل از کنار گذاشتن آن‌ها وضعیت را بررسی کن.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

@@ -1,0 +1,24 @@
+# git log
+
+## کاربرد و مدل ذهنی
+تاریخچه Commitها را نمایش می‌دهد و امکان فیلتر بر اساس زمان، نویسنده، فایل و محدوده را فراهم می‌کند.
+
+## Syntax
+```bash
+git log --oneline --graph --decorate --all
+git log -- path/to/file
+git log -p -3
+```
+
+## مثال و بررسی
+برای مشاهده گراف Branchها از `--graph --all` استفاده کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+خروجی پیش‌فرض فقط Commitهای قابل‌دسترسی از revision انتخابی را نشان می‌دهد.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

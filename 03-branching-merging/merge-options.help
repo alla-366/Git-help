@@ -1,0 +1,24 @@
+# Merge Options
+
+## کاربرد و مدل ذهنی
+گزینه‌هایی مانند `--ff-only`، `--no-ff` و `--squash` رفتار ادغام را کنترل می‌کنند.
+
+## Syntax
+```bash
+git merge --ff-only feature
+git merge --no-ff feature
+git merge --squash feature
+```
+
+## مثال و بررسی
+گزینه را بر اساس سیاست تاریخچه تیم انتخاب کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+`--squash` تاریخچه Commitهای شاخه را به‌عنوان والد وارد نمی‌کند.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.

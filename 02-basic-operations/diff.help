@@ -1,0 +1,24 @@
+# git diff
+
+## کاربرد و مدل ذهنی
+تفاوت Working Tree، Index و Commitها را نشان می‌دهد.
+
+## Syntax
+```bash
+git diff
+git diff --cached
+git diff HEAD
+```
+
+## مثال و بررسی
+هر سه حالت را روی یک فایل آزمایشی مقایسه کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بازبینی کن.
+
+## هشدارها
+محدوده مقایسه و ترتیب revisionها را دقیق مشخص کن.
+
+## تمرین
+در Repository آزمایشی اجرا کن و تغییر Working Tree، Index و Commit History را مقایسه کن.
