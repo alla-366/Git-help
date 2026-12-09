@@ -1,0 +1,24 @@
+# git worktree
+
+## کاربرد و مدل ذهنی
+چند Working Tree متصل به یک Repository را مدیریت می‌کند تا هم‌زمان روی Branchهای مختلف کار کنی.
+
+## Syntax
+```bash
+git worktree list
+git worktree add ../hotfix hotfix
+git worktree remove ../hotfix
+```
+
+## مثال و بررسی
+برای بررسی Hotfix بدون کنار گذاشتن کار جاری مفید است.
+
+## نکات مهم
+- پیش از عملیات، `git status` را بررسی کن.
+- پس از اجرا، خروجی را با فرمان‌های مشاهده‌ای بازبینی کن.
+
+## هشدارها
+یک Branch معمولاً نمی‌تواند هم‌زمان در چند Worktree checkout شود.
+
+## تمرین
+در Repository آزمایشی اجرا کن و نتیجه و اثر آن بر فایل‌ها و تاریخچه را ثبت کن.
