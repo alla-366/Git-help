@@ -1,0 +1,36 @@
+# git for-each-ref
+
+## کاربرد و مدل ذهنی
+`git for-each-ref` refهای Repository را با قالب قابل تنظیم فهرست می‌کند؛ برای گزارش‌گیری و اسکریپت‌های مدیریتی مناسب است.
+
+## Syntax
+```bash
+git for-each-ref
+git for-each-ref refs/heads/
+git for-each-ref --format='%(refname:short) %(objectname:short) %(upstream:short)' refs/heads/
+git for-each-ref --sort=-committerdate --format='%(refname:short) %(committerdate:short)'
+```
+
+## Options و رفتار دقیق
+`--format` فیلدهای ref، objectname، upstream، author و committer؛ `--sort` مرتب‌سازی؛ مسیر ورودی محدودکننده ref namespace است.
+
+## مثال عملی
+فهرست Branchها را با upstream و آخرین تاریخ Commit چاپ کن.
+
+## اثر بر وضعیت Repository
+فقط refها و metadata مرتبط را می‌خواند.
+
+## تفاوت با فرمان‌های مشابه
+`show-ref` خروجی ساده SHA/ref می‌دهد؛ `for-each-ref` قالب‌بندی و مرتب‌سازی پیشرفته دارد.
+
+## Troubleshooting
+اگر فیلد خالی است، آن metadata برای ref موردنظر وجود ندارد؛ برای Branch بدون upstream مقدار upstream خالی است.
+
+## هشدارها و نکات ایمنی
+برای اسکریپت خروجی را با separator امن و quoting درست تولید کن؛ نام ref می‌تواند کاراکترهای خاص داشته باشد.
+
+## تمرین عملی
+Branchها را بر اساس تاریخ Commit مرتب و Branchهای بدون upstream را شناسایی کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن؛ برای فرمان‌های تغییردهنده `git status` و در صورت نیاز diff و log را پیش و پس از اجرا مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

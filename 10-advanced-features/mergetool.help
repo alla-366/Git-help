@@ -1,0 +1,37 @@
+# git mergetool
+
+## کاربرد و مدل ذهنی
+`git mergetool` ابزار خارجی حل Merge Conflict را برای فایل‌های unresolved اجرا می‌کند؛ پس از حل باید نتیجه را بازبینی و Stage کرد.
+
+## Syntax
+```bash
+git status
+git mergetool
+git mergetool --tool=vimdiff
+git mergetool --no-prompt
+git diff --check
+```
+
+## Options و رفتار دقیق
+`--tool` انتخاب ابزار؛ `--no-prompt` حذف پرسش؛ `--tool-help` فهرست ابزارهای شناخته‌شده؛ تنظیمات `merge.tool` و `mergetool.<tool>.path` مسیر ابزار را مشخص می‌کنند.
+
+## مثال عملی
+در مخزن آزمایشی Conflict بساز، mergetool را اجرا و پس از ذخیره نتیجه `git status` را بررسی کن.
+
+## اثر بر وضعیت Repository
+فایل Working Tree را برای حل Conflict تغییر می‌دهد؛ معمولاً پس از حل باید `git add` اجرا شود.
+
+## تفاوت با فرمان‌های مشابه
+`git mergetool` ابزار خارجی را باز می‌کند؛ `git merge --continue` عملیات Merge را پس از حل و Stage کامل می‌کند.
+
+## Troubleshooting
+اگر ابزار باز نمی‌شود تنظیمات ابزار و مسیر executable را بررسی کن؛ اگر Conflict حل نشده، `git diff --name-only --diff-filter=U` را اجرا کن.
+
+## هشدارها و نکات ایمنی
+نسخه‌های BASE، LOCAL و REMOTE را با دقت مقایسه کن؛ انتخاب اشتباه می‌تواند منطق هر دو طرف را حذف کند.
+
+## تمرین عملی
+یک Conflict ساده را با mergetool حل کن، Stage کن و Merge را تکمیل کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن؛ برای فرمان‌های تغییردهنده `git status` و در صورت نیاز diff و log را پیش و پس از اجرا مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

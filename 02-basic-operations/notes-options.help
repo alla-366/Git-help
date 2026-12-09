@@ -1,0 +1,38 @@
+# گزینه‌های git notes
+
+## کاربرد و مدل ذهنی
+`git notes` یادداشت‌هایی را به Objectهایی مانند Commit متصل می‌کند، بدون اینکه خود Commit بازنویسی شود.
+
+## Syntax
+```bash
+git notes add -m "Reviewed" HEAD
+git notes show HEAD
+git notes list
+git notes edit HEAD
+git notes remove HEAD
+git push origin refs/notes/commits
+```
+
+## Options و رفتار دقیق
+`add` افزودن؛ `show` نمایش؛ `edit` ویرایش؛ `remove` حذف یادداشت؛ `list` فهرست؛ Notes در ref جداگانه‌ای مانند `refs/notes/commits` نگهداری می‌شوند.
+
+## مثال عملی
+برای یک Commit یادداشت اضافه کن و سپس آن ref را جداگانه Push و در Clone دیگر Fetch کن.
+
+## اثر بر وضعیت Repository
+Ref یادداشت تغییر می‌کند؛ خود Commit و Tree آن ثابت می‌مانند.
+
+## تفاوت با فرمان‌های مشابه
+برای metadata رسمی Release از Tag یا فایل Release notes استفاده کن؛ Notes برای metadata جانبی مناسب است.
+
+## Troubleshooting
+اگر Notes در Clone دیگر دیده نمی‌شود ref مربوط به Notes را Fetch کن.
+
+## هشدارها و نکات ایمنی
+Notes به‌طور معمول با Push عادی Branchها منتقل نمی‌شوند؛ انتشار آن‌ها را صریح تنظیم کن.
+
+## تمرین عملی
+یک Note بساز و انتقال آن را بین دو Clone تمرین کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن؛ برای فرمان‌های تغییردهنده `git status` و در صورت نیاز diff و log را پیش و پس از اجرا مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

@@ -1,0 +1,37 @@
+# git rerere
+
+## کاربرد و مدل ذهنی
+`rerere` مخفف reuse recorded resolution است؛ Git راه‌حل Conflictهای قبلی را ذخیره می‌کند تا در Conflict مشابه دوباره استفاده کند.
+
+## Syntax
+```bash
+git config rerere.enabled true
+git rerere status
+git rerere diff
+git rerere remaining
+git rerere forget path/to/file
+```
+
+## Options و رفتار دقیق
+`enabled` فعال‌سازی؛ `status` فایل‌های ثبت‌شده؛ `diff` مقایسه راه‌حل؛ `remaining` موارد باقی‌مانده؛ `forget` فراموش کردن راه‌حل یک مسیر.
+
+## مثال عملی
+یک Conflict آزمایشی را حل کن، آن را لغو و دوباره ایجاد کن تا رفتار ثبت و استفاده مجدد را مشاهده کنی.
+
+## اثر بر وضعیت Repository
+metadata مربوط به resolution در Git directory نگهداری می‌شود؛ فایل‌های Conflict در عملیات Merge/Rebase تغییر می‌کنند.
+
+## تفاوت با فرمان‌های مشابه
+`rerere` جایگزین Merge نیست؛ فقط resolution قبلی را در موقعیت مشابه پیشنهاد یا اعمال می‌کند.
+
+## Troubleshooting
+اگر resolution اعمال‌شده مناسب نیست، آن را بازبینی و اصلاح کن؛ می‌توانی با rerere forget راه‌حل ذخیره‌شده را کنار بگذاری.
+
+## هشدارها و نکات ایمنی
+Resolution خودکار را بدون بازبینی و تست نپذیر؛ زمینه Conflict ممکن است تغییر کرده باشد.
+
+## تمرین عملی
+یک Conflict را دو بار ایجاد و بررسی کن که rerere چه بخشی را دوباره استفاده می‌کند.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن؛ برای فرمان‌های تغییردهنده `git status` و در صورت نیاز diff و log را پیش و پس از اجرا مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

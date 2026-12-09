@@ -1,0 +1,36 @@
+# گزینه‌های git merge-base
+
+## کاربرد و مدل ذهنی
+`git merge-base` بهترین جد مشترک Commitها را پیدا می‌کند و برای فهم سه‌طرفه Merge، Rebase و مقایسه Branchها ضروری است.
+
+## Syntax
+```bash
+git merge-base main feature
+git merge-base --all main feature
+git merge-base --is-ancestor main feature
+git merge-base --octopus A B C
+```
+
+## Options و رفتار دقیق
+`--all` همه best merge baseها؛ `--is-ancestor` بررسی رابطه ancestor؛ `--octopus` جد مشترک چند Commit؛ `--fork-point` استفاده از reflog برای تشخیص نقطه انشعاب در سناریوهای خاص.
+
+## مثال عملی
+دو Branch را diverge کن و Merge Base را پیدا کن؛ سپس یک Branch را Rebase و نتیجه را مقایسه کن.
+
+## اثر بر وضعیت Repository
+فقط گراف Commitها را می‌خواند.
+
+## تفاوت با فرمان‌های مشابه
+`git diff A...B` از Merge Base برای مقایسه استفاده می‌کند؛ `A..B` محدوده Commitها را مشخص می‌کند.
+
+## Troubleshooting
+در تاریخچه پیچیده ممکن است بیش از یک Merge Base وجود داشته باشد؛ با `--all` بررسی کن.
+
+## هشدارها و نکات ایمنی
+زمان Commit معیار جد مشترک نیست؛ رابطه والدها معیار است.
+
+## تمرین عملی
+برای دو Branch دارای Mergeهای متقاطع Merge Base را با و بدون `--all` بررسی کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن؛ برای فرمان‌های تغییردهنده `git status` و در صورت نیاز diff و log را پیش و پس از اجرا مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

@@ -1,0 +1,38 @@
+# گزینه‌های git submodule
+
+## کاربرد و مدل ذهنی
+`git submodule` Repositoryهای دیگر را در مسیرهای مشخص به‌عنوان وابستگی با Commit معین مدیریت می‌کند.
+
+## Syntax
+```bash
+git submodule add <url> vendor/lib
+git submodule status
+git submodule update --init --recursive
+git submodule update --remote
+git submodule deinit vendor/lib
+git submodule sync --recursive
+```
+
+## Options و رفتار دقیق
+`add` افزودن؛ `status` نمایش SHA؛ `update --init` مقداردهی؛ `--recursive` زیرماژول‌های تو در تو؛ `--remote` دریافت آخرین شاخه تنظیم‌شده؛ `deinit` غیرفعال‌سازی محلی؛ `sync` همگام‌سازی URL.
+
+## مثال عملی
+یک Submodule عمومی را در مخزن disposable اضافه کن، Clone تازه بگیر و با `--recurse-submodules` یا update مقداردهی کن.
+
+## اثر بر وضعیت Repository
+فایل `.gitmodules` و Gitlink در Repository اصلی ثبت می‌شوند؛ محتوای Submodule در Commit مستقل خودش است.
+
+## تفاوت با فرمان‌های مشابه
+Submodule به Commit مشخص اشاره می‌کند؛ Subtree کد وابستگی را در تاریخچه Repository اصلی ادغام می‌کند.
+
+## Troubleshooting
+اگر Submodule خالی است update --init را اجرا کن؛ URL را در `.gitmodules` و `git submodule status` بررسی کن.
+
+## هشدارها و نکات ایمنی
+`update --remote` می‌تواند به Commit جدید وابستگی منتقل شود؛ نسخه وابستگی را آگاهانه به‌روزرسانی و Commit کن.
+
+## تمرین عملی
+یک Submodule اضافه و Clone تازه را مقداردهی کن؛ SHA ثبت‌شده در Gitlink را بررسی کن.
+
+## بررسی پس از اجرا
+برای فرمان‌های مشاهده‌ای خروجی را ثبت کن؛ برای فرمان‌های تغییردهنده `git status` و در صورت نیاز diff و log را پیش و پس از اجرا مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.
