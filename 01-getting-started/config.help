@@ -1,0 +1,24 @@
+# git config
+
+## کاربرد و مدل ذهنی
+تنظیمات Git را در سطح system، global، local یا worktree مدیریت می‌کند.
+
+## Syntax
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --list --show-origin
+```
+
+## مثال و بررسی
+برای تنظیمات مختص پروژه از scope محلی استفاده کن.
+
+## نکات مهم
+- پیش از تغییر وضعیت مخزن، `git status` را اجرا کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بررسی کن.
+
+## هشدارها
+Token و Password را در config یا URL مخزن ذخیره نکن.
+
+## تمرین
+این موضوع را در Repository آزمایشی اجرا کن و وضعیت Working Tree، Index و Commit را قبل و بعد مقایسه کن.

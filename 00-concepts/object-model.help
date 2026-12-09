@@ -1,0 +1,23 @@
+# Blob، Tree، Commit و Tag
+
+## کاربرد و مدل ذهنی
+Git چهار نوع اصلی Object دارد: Blob برای محتوا، Tree برای ساختار، Commit برای snapshot و Tag برای برچسب دارای metadata.
+
+## Syntax
+```bash
+git cat-file -t HEAD
+git cat-file -p HEAD
+```
+
+## مثال و بررسی
+نوع Object را تشخیص بده و محتوای ساختاری آن را بخوان.
+
+## نکات مهم
+- پیش از تغییر وضعیت مخزن، `git status` را اجرا کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بررسی کن.
+
+## هشدارها
+نام فایل در Blob نیست؛ نام و مسیر در Tree ذخیره می‌شود.
+
+## تمرین
+این موضوع را در Repository آزمایشی اجرا کن و وضعیت Working Tree، Index و Commit را قبل و بعد مقایسه کن.

@@ -1,0 +1,23 @@
+# Index و Staging Area
+
+## کاربرد و مدل ذهنی
+Index snapshot بعدی Commit را آماده می‌کند. `git add` محتوای انتخاب‌شده را وارد Index می‌کند.
+
+## Syntax
+```bash
+git add file.txt
+git diff --cached
+```
+
+## مثال و بررسی
+فایل را Stage کن، دوباره ویرایش کن و تفاوت Index و Working Tree را ببین.
+
+## نکات مهم
+- پیش از تغییر وضعیت مخزن، `git status` را اجرا کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بررسی کن.
+
+## هشدارها
+Commit از Index ساخته می‌شود، نه لزوماً از آخرین محتوای همه فایل‌های دیسک.
+
+## تمرین
+این موضوع را در Repository آزمایشی اجرا کن و وضعیت Working Tree، Index و Commit را قبل و بعد مقایسه کن.

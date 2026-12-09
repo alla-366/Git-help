@@ -1,0 +1,24 @@
+# git clone
+
+## کاربرد و مدل ذهنی
+کپی محلی Repository را می‌سازد و معمولاً Remote پیش‌فرضی با نام origin تنظیم می‌کند.
+
+## Syntax
+```bash
+git clone <url>
+git clone --branch main <url>
+git clone --depth 1 <url>
+```
+
+## مثال و بررسی
+پس از Clone از `git remote -v` و `git status` استفاده کن.
+
+## نکات مهم
+- پیش از تغییر وضعیت مخزن، `git status` را اجرا کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بررسی کن.
+
+## هشدارها
+`--depth` تاریخچه را محدود می‌کند و ممکن است بعضی عملیات تاریخی را محدود کند.
+
+## تمرین
+این موضوع را در Repository آزمایشی اجرا کن و وضعیت Working Tree، Index و Commit را قبل و بعد مقایسه کن.

@@ -1,0 +1,23 @@
+# Repository
+
+## کاربرد و مدل ذهنی
+مخزن Git داده‌های نسخه‌بندی‌شده، ارجاع‌ها و metadata مدیریتی را نگه می‌دارد. پوشه کاری با metadata مخزن یکی نیست.
+
+## Syntax
+```bash
+git rev-parse --show-toplevel
+git rev-parse --git-dir
+```
+
+## مثال و بررسی
+ریشه Working Tree و مسیر Git directory را جداگانه بررسی کن.
+
+## نکات مهم
+- پیش از تغییر وضعیت مخزن، `git status` را اجرا کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بررسی کن.
+
+## هشدارها
+حذف دستی `.git` می‌تواند اتصال پوشه کاری به تاریخچه را مختل کند.
+
+## تمرین
+این موضوع را در Repository آزمایشی اجرا کن و وضعیت Working Tree، Index و Commit را قبل و بعد مقایسه کن.

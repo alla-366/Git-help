@@ -1,0 +1,23 @@
+# Commit Object
+
+## کاربرد و مدل ذهنی
+Commit به یک Tree، والد یا والدها، نویسنده، ثبت‌کننده، زمان و پیام اشاره می‌کند.
+
+## Syntax
+```bash
+git show --no-patch --pretty=fuller HEAD
+git cat-file -p HEAD
+```
+
+## مثال و بررسی
+یک Commit عادی یک والد دارد؛ Merge Commit می‌تواند چند والد داشته باشد.
+
+## نکات مهم
+- پیش از تغییر وضعیت مخزن، `git status` را اجرا کن.
+- پس از اجرا، نتیجه را با `git diff`، `git log` یا `git show` بررسی کن.
+
+## هشدارها
+Commit را با Branch اشتباه نگیر؛ Branch یک ref متحرک است.
+
+## تمرین
+این موضوع را در Repository آزمایشی اجرا کن و وضعیت Working Tree، Index و Commit را قبل و بعد مقایسه کن.
