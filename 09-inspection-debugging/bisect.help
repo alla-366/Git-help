@@ -1,0 +1,27 @@
+# git bisect
+
+## کاربرد و مدل ذهنی
+با جست‌وجوی دودویی Commitی را پیدا می‌کند که باگ را وارد کرده است.
+
+## Syntax
+```bash
+git bisect start
+git bisect bad
+git bisect good <known-good>
+# سپس پس از تست:
+git bisect good  # یا bad
+git bisect reset
+```
+
+## مثال و بررسی
+تست good/bad را دقیق و تکرارپذیر تعریف کن.
+
+## نکات مهم
+- قبل از تغییرات، وضعیت مخزن را بررسی کن.
+- خروجی را با ابزارهای مشاهده‌ای مناسب بازبینی کن.
+
+## هشدارها
+در پایان `git bisect reset` را اجرا کن تا به وضعیت قبلی برگردی.
+
+## تمرین
+در یک Repository آزمایشی اجرا کن و اثر فرمان را بر فایل‌ها، Index و Object Database بررسی کن.

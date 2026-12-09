@@ -1,0 +1,23 @@
+# git archive
+
+## کاربرد و مدل ذهنی
+از یک Tree یا Commit آرشیو فایل‌ها را تولید می‌کند، بدون اینکه `.git` و تاریخچه کامل را در خروجی قرار دهد.
+
+## Syntax
+```bash
+git archive --format=zip --output=source.zip HEAD
+git archive --format=tar HEAD
+```
+
+## مثال و بررسی
+برای ساخت Source Archive از نسخه مشخص استفاده کن.
+
+## نکات مهم
+- قبل از تغییرات، وضعیت مخزن را بررسی کن.
+- خروجی را با ابزارهای مشاهده‌ای مناسب بازبینی کن.
+
+## هشدارها
+Archive جایگزین Backup کامل Repository نیست.
+
+## تمرین
+در یک Repository آزمایشی اجرا کن و اثر فرمان را بر فایل‌ها، Index و Object Database بررسی کن.

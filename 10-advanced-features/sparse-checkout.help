@@ -1,0 +1,24 @@
+# git sparse-checkout
+
+## کاربرد و مدل ذهنی
+Working Tree را به بخشی از فایل‌های tracked محدود می‌کند تا در مخزن‌های بزرگ فقط مسیرهای موردنیاز Checkout شوند.
+
+## Syntax
+```bash
+git sparse-checkout init --cone
+git sparse-checkout set src docs
+git sparse-checkout list
+```
+
+## مثال و بررسی
+برای Monorepo و پروژه‌های بزرگ مفید است.
+
+## نکات مهم
+- قبل از تغییرات، وضعیت مخزن را بررسی کن.
+- خروجی را با ابزارهای مشاهده‌ای مناسب بازبینی کن.
+
+## هشدارها
+فایل‌ها از Repository حذف نمی‌شوند؛ فقط نمای Working Tree محدود می‌شود.
+
+## تمرین
+در یک Repository آزمایشی اجرا کن و اثر فرمان را بر فایل‌ها، Index و Object Database بررسی کن.

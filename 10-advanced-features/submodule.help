@@ -1,0 +1,23 @@
+# git submodule
+
+## کاربرد و مدل ذهنی
+یک Repository دیگر را به‌عنوان وابستگی با Commit مشخص داخل Repository اصلی ثبت می‌کند.
+
+## Syntax
+```bash
+git submodule add <url> vendor/lib
+git submodule update --init --recursive
+```
+
+## مثال و بررسی
+مخزن اصلی Gitlink و فایل `.gitmodules` را نگه می‌دارد.
+
+## نکات مهم
+- قبل از تغییرات، وضعیت مخزن را بررسی کن.
+- خروجی را با ابزارهای مشاهده‌ای مناسب بازبینی کن.
+
+## هشدارها
+Clone معمولی ممکن است Submoduleها را مقداردهی نکند؛ `--recurse-submodules` را بشناس.
+
+## تمرین
+در یک Repository آزمایشی اجرا کن و اثر فرمان را بر فایل‌ها، Index و Object Database بررسی کن.
