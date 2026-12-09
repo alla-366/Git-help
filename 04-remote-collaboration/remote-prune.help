@@ -1,0 +1,35 @@
+# git remote prune
+
+## کاربرد و مدل ذهنی
+`git remote prune` remote-tracking refهایی را که دیگر در Remote وجود ندارند حذف می‌کند؛ برای تمیز نگه داشتن فهرست Branchهای Remote کاربرد دارد.
+
+## Syntax
+```bash
+git remote prune origin --dry-run
+git remote prune origin
+git fetch --prune origin
+```
+
+## Options و رفتار دقیق
+`--dry-run` فهرست موارد قابل حذف را نشان می‌دهد؛ `fetch --prune` معمولاً راه یکپارچه‌تر برای دریافت و پاک‌سازی است.
+
+## مثال عملی
+ابتدا Dry-run اجرا کن و سپس در صورت تأیید فهرست، prune را در مخزن آزمایشی انجام بده.
+
+## اثر بر وضعیت Repository
+remote-tracking refs محلی را حذف می‌کند؛ Branchهای محلی و فایل‌های Working Tree را حذف نمی‌کند.
+
+## تفاوت با فرمان‌های مشابه
+`git branch -d` Branch محلی را حذف می‌کند؛ `remote prune` ref محلی مربوط به Branch حذف‌شده روی سرور را پاک می‌کند.
+
+## Troubleshooting
+اگر ref حذف نمی‌شود، Remote و refspecهای fetch را بررسی کن.
+
+## هشدارها و نکات ایمنی
+Prune اطلاعات محلی درباره refهای قدیمی Remote را حذف می‌کند؛ پیش از اجرا مطمئن شو Remote صحیح است.
+
+## تمرین عملی
+یک Remote آزمایشی Branch حذف‌شده داشته باشد؛ قبل و بعد از prune refها را مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

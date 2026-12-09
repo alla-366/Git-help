@@ -1,0 +1,37 @@
+# گزینه‌های git restore
+
+## کاربرد و مدل ذهنی
+`git restore` فایل‌ها را در Working Tree یا Index از منبع مشخص بازیابی می‌کند و Branch جاری را جابه‌جا نمی‌کند.
+
+## Syntax
+```bash
+git restore file.txt
+git restore --staged file.txt
+git restore --source=HEAD~1 file.txt
+git restore --worktree --source=main -- file.txt
+git restore -p file.txt
+```
+
+## Options و رفتار دقیق
+بدون `--staged` هدف معمول Working Tree است؛ `--staged` Index؛ `--source` منبع؛ `-p` انتخاب تعاملی hunk؛ `--worktree` هدف Working Tree را صریح می‌کند.
+
+## مثال عملی
+یک فایل را تغییر بده، بخشی را Stage کن و جداگانه Working Tree و Index را Restore کن.
+
+## اثر بر وضعیت Repository
+می‌تواند Working Tree، Index یا هر دو را تغییر دهد؛ Branch و Commit جدید نمی‌سازد.
+
+## تفاوت با فرمان‌های مشابه
+`reset` معمولاً HEAD و Index را مدیریت می‌کند؛ `restore` قصد بازیابی فایل را واضح‌تر بیان می‌کند؛ `revert` Commit جدید می‌سازد.
+
+## Troubleshooting
+اگر فایل از منبع اشتباه بازیابی شد، منبع revision و وضعیت staged را بررسی کن؛ Restore قبلی ممکن است داده را جایگزین کرده باشد.
+
+## هشدارها و نکات ایمنی
+Restore تغییرات انتخاب‌شده را دور می‌ریزد؛ قبل از اجرا diff را بررسی و در صورت نیاز نسخه‌ای کپی کن.
+
+## تمرین عملی
+با فایل آزمایشی، `restore`، `restore --staged` و `restore --source` را جداگانه تمرین کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

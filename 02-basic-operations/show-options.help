@@ -1,0 +1,37 @@
+# گزینه‌های git show
+
+## کاربرد و مدل ذهنی
+`git show` اطلاعات Object یا Commit را نمایش می‌دهد؛ برای بررسی Commit، Tag، فایل داخل revision و metadata کاربرد دارد.
+
+## Syntax
+```bash
+git show HEAD
+git show --stat HEAD
+git show --format=fuller HEAD
+git show HEAD:path/to/file
+git show v1.0.0^{tag}
+```
+
+## Options و رفتار دقیق
+`--stat` آمار فایل‌ها؛ `--format` قالب metadata؛ `--no-patch` فقط metadata؛ `--name-status` مسیرها و نوع تغییر؛ `revision:path` محتوای فایل در snapshot؛ `^{tag}` dereference و بررسی Tag Object.
+
+## مثال عملی
+یک Commit را با stat و full metadata ببین؛ سپس نسخه قدیمی یک فایل را با revision:path نمایش بده.
+
+## اثر بر وضعیت Repository
+فقط‌خواندنی است؛ Object و تاریخچه را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git log` فهرست Commitها را می‌دهد؛ `git show` معمولاً یک Object یا Commit مشخص را با جزئیات باز می‌کند.
+
+## Troubleshooting
+اگر فایل پیدا نمی‌شود path نسبت به ریشه Tree و revision را بررسی کن؛ نام فایل فعلی ممکن است در آن Commit وجود نداشته باشد.
+
+## هشدارها و نکات ایمنی
+محتوای فایل یا Commit ممکن است Secret داشته باشد؛ پیش از کپی خروجی آن را بررسی کن.
+
+## تمرین عملی
+یک فایل را تغییر و Commit کن؛ محتوای قبل و بعد را با `git show HEAD~1:path` و `git show HEAD:path` مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

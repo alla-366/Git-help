@@ -1,0 +1,37 @@
+# مدیریت Patch Series
+
+## کاربرد و مدل ذهنی
+Patch Series مجموعه‌ای از Commitهای متوالی است که با format-patch صادر و با am دریافت می‌شوند؛ برای همکاری بدون Push مستقیم کاربرد دارد.
+
+## Syntax
+```bash
+git format-patch --cover-letter main..feature
+git am --3way *.patch
+git am --continue
+git am --skip
+git am --abort
+```
+
+## Options و رفتار دقیق
+`--cover-letter` نامه معرفی؛ `--3way` تلاش برای ادغام سه‌طرفه؛ `--continue` ادامه پس از Conflict؛ `--skip` رد Patch جاری؛ `--abort` لغو کل عملیات.
+
+## مثال عملی
+سه Commit مرتبط بساز، Patch Series تولید کن و در Clone دیگر اعمال کن؛ ترتیب Patchها را حفظ کن.
+
+## اثر بر وضعیت Repository
+format-patch فایل می‌سازد؛ am در مقصد Commitهای جدید ایجاد می‌کند.
+
+## تفاوت با فرمان‌های مشابه
+Patch Series نسبت به یک فایل diff ساده، مرز و metadata هر Commit را حفظ می‌کند.
+
+## Troubleshooting
+اگر ترتیب Patch اشتباه باشد ممکن است وابستگی Commitها حل نشود؛ ترتیب شماره‌گذاری‌شده را حفظ کن.
+
+## هشدارها و نکات ایمنی
+Patchها می‌توانند کد محرمانه یا Secret داشته باشند؛ قبل از ارسال بازبینی کن.
+
+## تمرین عملی
+یک Patch Series سه‌تایی را بین دو Clone منتقل و تاریخچه دو طرف را مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

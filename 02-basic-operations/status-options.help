@@ -1,0 +1,38 @@
+# گزینه‌های git status
+
+## کاربرد و مدل ذهنی
+`git status` وضعیت Branch، Index، Working Tree و فایل‌های untracked را خلاصه می‌کند. خروجی کوتاه و porcelain برای اسکریپت‌ها مناسب است.
+
+## Syntax
+```bash
+git status
+git status -sb
+git status --short
+git status --porcelain=v1 -z
+git status --ignored
+git status --branch
+```
+
+## Options و رفتار دقیق
+`-s` کوتاه؛ `-b` اطلاعات Branch؛ `--porcelain` خروجی پایدارتر برای اسکریپت؛ `-z` مسیرهای NUL-separated؛ `--ignored` فایل‌های ignored؛ `--untracked-files=all` نمایش فایل‌های untracked درون دایرکتوری‌ها.
+
+## مثال عملی
+در یک مخزن آزمایشی فایل tracked را تغییر بده، فایل جدید بساز و فایل دیگری را Stage کن؛ خروجی short و porcelain را مقایسه کن.
+
+## اثر بر وضعیت Repository
+فقط‌خواندنی است و وضعیت مخزن را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git diff` محتوای اختلاف را نشان می‌دهد؛ `git status` خلاصه وضعیت و دسته‌بندی تغییرات را می‌دهد.
+
+## Troubleshooting
+اگر status کند است، تعداد فایل‌های untracked، مخزن‌های بزرگ و تنظیمات untracked cache را بررسی کن.
+
+## هشدارها و نکات ایمنی
+برای اسکریپت خروجی انسانی status را parse نکن؛ porcelain و حالت `-z` را ترجیح بده.
+
+## تمرین عملی
+برای staged، unstaged، untracked و ignored یک نمونه بساز و خروجی هر گزینه را ثبت کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

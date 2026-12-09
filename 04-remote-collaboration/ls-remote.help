@@ -1,0 +1,36 @@
+# git ls-remote
+
+## کاربرد و مدل ذهنی
+`git ls-remote` refهای منتشرشده در Remote را بدون Fetch کامل فهرست می‌کند؛ برای بررسی Tag و Branch سمت سرور مفید است.
+
+## Syntax
+```bash
+git ls-remote origin
+git ls-remote --heads origin
+git ls-remote --tags origin
+git ls-remote origin 'refs/heads/release/*'
+```
+
+## Options و رفتار دقیق
+`--heads` Branchها؛ `--tags` Tagها؛ pattern مسیر refها را محدود می‌کند؛ خروجی SHA و نام ref را نشان می‌دهد.
+
+## مثال عملی
+قبل از Fetch بررسی کن Remote چه Branch یا Tagهایی منتشر کرده است.
+
+## اثر بر وضعیت Repository
+فقط Remote را می‌خواند؛ Objectها را به Object Database محلی دریافت نمی‌کند.
+
+## تفاوت با فرمان‌های مشابه
+`ls-remote` فقط فهرست refها را می‌خواند؛ `fetch` اشیاء و refهای منتخب را به مخزن محلی می‌آورد.
+
+## Troubleshooting
+اگر خروجی خالی است URL، دسترسی، pattern و وجود ref را بررسی کن.
+
+## هشدارها و نکات ایمنی
+URL و نام refهای خصوصی ممکن است اطلاعات داخلی باشند؛ خروجی را در فضای عمومی منتشر نکن.
+
+## تمرین عملی
+فهرست Branchها و Tagهای Remote را بدون Fetch بگیر و با `git branch -r` مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

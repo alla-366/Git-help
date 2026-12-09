@@ -1,0 +1,37 @@
+# گزینه‌های git checkout
+
+## کاربرد و مدل ذهنی
+`git checkout` فرمان قدیمی و چندمنظوره برای تغییر Branch، رفتن به Commit و بازیابی فایل است. در دستورهای جدید switch و restore قصد را روشن‌تر می‌کنند.
+
+## Syntax
+```bash
+git checkout main
+git checkout -b feature/api
+git checkout --detach <commit>
+git checkout -- file.txt
+git checkout <commit> -- file.txt
+```
+
+## Options و رفتار دقیق
+`-b` ساخت Branch؛ `--detach` رفتن به Commit؛ `-- file` بازیابی مسیر از Index یا HEAD؛ `<tree-ish> -- path` بازیابی فایل از snapshot مشخص.
+
+## مثال عملی
+یک Branch بساز و جابه‌جا شو؛ سپس در مخزن آزمایشی یک فایل را از Commit قبلی بازیابی کن.
+
+## اثر بر وضعیت Repository
+بسته به syntax می‌تواند HEAD، Working Tree یا Index را تغییر دهد؛ قبل از استفاده دقیقاً مشخص کن هدف Branch است یا فایل.
+
+## تفاوت با فرمان‌های مشابه
+برای Branch از `switch`؛ برای فایل از `restore` استفاده کن. این دو جایگزین مدرن برای دو کاربرد checkout هستند.
+
+## Troubleshooting
+اگر checkout رد شد، `git status` را بررسی کن؛ تغییرات محلی ممکن است با مقصد تداخل داشته باشند.
+
+## هشدارها و نکات ایمنی
+`checkout -- file` می‌تواند تغییرات محلی فایل را دور بریزد؛ پیش از اجرا diff را بررسی کن.
+
+## تمرین عملی
+یک بار checkout برای Branch و یک بار برای بازیابی فایل را با switch/restore معادل‌سازی کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.

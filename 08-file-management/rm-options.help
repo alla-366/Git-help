@@ -1,0 +1,37 @@
+# گزینه‌های git rm
+
+## کاربرد و مدل ذهنی
+`git rm` فایل را از Working Tree و Index حذف می‌کند تا حذف در Commit بعدی ثبت شود.
+
+## Syntax
+```bash
+git rm file.txt
+git rm --cached config.local
+git rm -r directory/
+git rm -f file.txt
+git rm --dry-run file.txt
+```
+
+## Options و رفتار دقیق
+`--cached` فقط از Index خارج می‌کند و فایل روی دیسک می‌ماند؛ `-r` بازگشتی؛ `-f` اجبار؛ `--dry-run` نمایش اقدام بدون اجرا.
+
+## مثال عملی
+یک فایل آزمایشی را حذف کن؛ سپس یک فایل دیگر را با `--cached` از کنترل نسخه خارج کن و وجودش روی دیسک را بررسی کن.
+
+## اثر بر وضعیت Repository
+معمولاً فایل از Working Tree و Index حذف می‌شود؛ `--cached` فقط Index را تغییر می‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`rm` سیستم‌عامل فقط فایل دیسک را حذف می‌کند؛ `git rm` حذف را برای Commit آماده می‌کند.
+
+## Troubleshooting
+اگر فایل تغییرات unstaged دارد Git ممکن است حذف را رد کند؛ ابتدا تغییر را بررسی و درباره نگهداری آن تصمیم بگیر.
+
+## هشدارها و نکات ایمنی
+`git rm --cached` Secretهای Commitهای قبلی را از تاریخچه پاک نمی‌کند؛ Secret افشاشده باید revoke/rotate شود.
+
+## تمرین عملی
+حذف عادی و حذف cached را روی دو فایل آزمایشی انجام بده و status را مقایسه کن.
+
+## بررسی پس از اجرا
+پیش و پس از فرمان‌های تغییردهنده، `git status` و در صورت مرتبط بودن `git diff`، `git diff --cached` و `git log --oneline --graph --decorate --all` را مقایسه کن. گزینه‌های مخرب فقط در Repository آزمایشی اجرا شوند.
