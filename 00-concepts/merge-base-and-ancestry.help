@@ -1,0 +1,24 @@
+# Ancestry و Merge Base
+
+## کاربرد و مدل ذهنی
+تاریخچه Git یک گراف جهت‌دار از Commitهاست. رابطه ancestor و descendant و جد مشترک، مبنای Merge و مقایسه Branchهاست.
+
+## Syntax
+```bash
+git merge-base main feature
+git merge-base --is-ancestor main feature
+git log --graph --oneline --all
+```
+
+## مثال و بررسی
+گراف دو Branch را رسم کن و جد مشترک آن‌ها را پیدا کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log --graph --oneline --all` را بررسی کن.
+- نتیجه را پس از اجرا بازبینی کن.
+
+## هشدارها
+زمان ثبت Commit معیار ancestry نیست؛ فقط ارتباط والدها اهمیت دارد.
+
+## تمرین
+در Repository آزمایشی این موضوع را بررسی کن و خروجی و نتیجه را یادداشت کن.

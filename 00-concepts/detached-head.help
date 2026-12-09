@@ -1,0 +1,24 @@
+# Detached HEAD
+
+## کاربرد و مدل ذهنی
+در این حالت HEAD مستقیماً به Commit اشاره می‌کند، نه به نام Branch. برای بررسی Commit قدیمی یا آزمایش موقت کاربرد دارد.
+
+## Syntax
+```bash
+git switch --detach <commit>
+git status
+git switch -c rescue-branch
+```
+
+## مثال و بررسی
+اگر در این وضعیت Commit ساختی و می‌خواهی نگهش داری، Branch بساز.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log --graph --oneline --all` را بررسی کن.
+- نتیجه را پس از اجرا بازبینی کن.
+
+## هشدارها
+با خروج از Detached HEAD ممکن است Commit بدون ref بماند؛ Reflog راه بازیابی احتمالی است.
+
+## تمرین
+در Repository آزمایشی این موضوع را بررسی کن و خروجی و نتیجه را یادداشت کن.

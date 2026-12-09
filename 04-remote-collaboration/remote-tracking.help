@@ -1,0 +1,24 @@
+# Remote-tracking Branches
+
+## کاربرد و مدل ذهنی
+ارجاع‌هایی مانند `origin/main` تصویر محلی از Branchهای Remote هستند و با Fetch به‌روز می‌شوند.
+
+## Syntax
+```bash
+git branch -r
+git fetch origin
+git switch --track origin/feature
+```
+
+## مثال و بررسی
+برای ساخت Branch محلی متصل به Remote از `--track` استفاده کن.
+
+## نکات مهم
+- پیش از عملیات، `git status` و در صورت نیاز `git log --graph --oneline --all` را بررسی کن.
+- نتیجه را پس از اجرا بازبینی کن.
+
+## هشدارها
+این refها وضعیت لحظه‌ای سرور نیستند؛ تا Fetch نکنی ممکن است قدیمی باشند.
+
+## تمرین
+در Repository آزمایشی این موضوع را بررسی کن و خروجی و نتیجه را یادداشت کن.
