@@ -1,0 +1,39 @@
+# گزینه‌های git clone
+
+## کاربرد و مدل ذهنی
+`git clone` یک Repository راه‌دور را در مسیر محلی ایجاد می‌کند و می‌تواند Branch، عمق تاریخچه، مسیر مقصد و Submoduleها را کنترل کند.
+
+## Syntax
+```bash
+git clone <url>
+git clone --branch main <url>
+git clone --single-branch --branch main <url>
+git clone --depth 1 <url>
+git clone --filter=blob:none <url>
+git clone --recurse-submodules <url>
+git clone --bare <url> mirror.git
+```
+
+## Options و رفتار دقیق
+`--branch` انتخاب Branch یا Tag؛ `--single-branch` دریافت یک شاخه؛ `--depth` تاریخچه کم‌عمق؛ `--filter` partial clone؛ `--recurse-submodules` مقداردهی Submoduleها؛ `--bare` بدون Working Tree؛ `--mirror` برای Mirror کامل refها.
+
+## مثال عملی
+یک Clone کامل و یک Clone کم‌عمق بساز و تفاوت `git log` و حجم `.git` را مقایسه کن.
+
+## اثر بر وضعیت Repository
+دایرکتوری جدید، Object Database، refs و تنظیم Remote ایجاد می‌شود؛ Repository مبدأ تغییر نمی‌کند.
+
+## تفاوت با فرمان‌های مشابه
+Shallow clone عمق Commitها را محدود می‌کند؛ partial clone انتقال بعضی Objectها را به زمان نیاز موکول می‌کند؛ bare clone Working Tree ندارد.
+
+## Troubleshooting
+اگر Branch موردنظر پیدا نمی‌شود نام Branch و `--single-branch` را بررسی کن؛ در shallow clone برای عملیات تاریخی ممکن است نیاز به deepen باشد.
+
+## هشدارها و نکات ایمنی
+`--mirror` را با Clone روزمره اشتباه نگیر؛ مقصد Mirror برای همگام‌سازی refs طراحی شده است و استفاده نادرست می‌تواند داده مقصد را بازنویسی کند.
+
+## تمرین عملی
+Clone کامل، shallow و partial را در مسیرهای جدا بساز و تفاوت تاریخچه و Objectها را بررسی کن.
+
+## بررسی پس از اجرا
+خروجی را با ابزارهای مشاهده‌ای مناسب بررسی کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا وضعیت مخزن را مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

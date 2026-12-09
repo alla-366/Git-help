@@ -1,0 +1,35 @@
+# git interpret-trailers
+
+## کاربرد و مدل ذهنی
+`git interpret-trailers` خطوط ساختاریافته انتهای پیام Commit را می‌خواند، اضافه یا اصلاح می‌کند؛ برای metadataهایی مانند Reviewed-by و Co-authored-by کاربرد دارد.
+
+## Syntax
+```bash
+git interpret-trailers --parse < message.txt
+git interpret-trailers --trailer "Reviewed-by: Name <mail@example.com>" < message.txt
+git log -1 --format=%B | git interpret-trailers --parse
+```
+
+## Options و رفتار دقیق
+`--parse` استخراج trailerها؛ `--trailer` افزودن یا تغییر؛ `--if-exists` رفتار هنگام وجود کلید؛ `--if-missing` رفتار هنگام نبود کلید؛ سیاست separator و key را می‌توان تنظیم کرد.
+
+## مثال عملی
+یک پیام Commit آزمایشی با Signed-off-by و Reviewed-by بساز و trailerها را parse کن.
+
+## اثر بر وضعیت Repository
+خروجی متن تولید می‌کند؛ فایل یا Commit را خودکار تغییر نمی‌دهد مگر خروجی را جایگزین کنی.
+
+## تفاوت با فرمان‌های مشابه
+Trailerها metadata ساختاریافته در انتهای پیام‌اند؛ متن معمولی Body قالب تضمین‌شده‌ای ندارد.
+
+## Troubleshooting
+اگر trailer parse نمی‌شود، فاصله خالی بین body و trailer و قالب `Key: Value` را بررسی کن.
+
+## هشدارها و نکات ایمنی
+نام و ایمیل افراد را فقط با اجازه و اطلاعات درست در trailer ثبت کن؛ از جعل sign-off خودداری کن.
+
+## تمرین عملی
+یک پیام Commit چند trailerدار بساز و با interpret-trailers استخراج کن.
+
+## بررسی پس از اجرا
+خروجی را با ابزارهای مشاهده‌ای مناسب بررسی کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا وضعیت مخزن را مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

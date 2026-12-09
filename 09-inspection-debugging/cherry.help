@@ -1,0 +1,35 @@
+# git cherry
+
+## کاربرد و مدل ذهنی
+`git cherry` Commitهای Branch جاری را نسبت به upstream مقایسه می‌کند و نشان می‌دهد تغییرات آن‌ها از نظر Patch در upstream موجود هستند یا نه.
+
+## Syntax
+```bash
+git cherry -v
+git cherry -v origin/main feature
+git cherry origin/main
+```
+
+## Options و رفتار دقیق
+`+` یعنی Patch معادل در upstream پیدا نشده؛ `-` یعنی Patch معادل وجود دارد؛ `-v` پیام Commit را هم نشان می‌دهد.
+
+## مثال عملی
+یک Commit را Cherry-pick کن و سپس `git cherry` را برای Branch دیگر اجرا کن تا Patch-equivalence را ببینی.
+
+## اثر بر وضعیت Repository
+فقط تاریخچه را تحلیل می‌کند و چیزی را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git log main..feature` بر اساس reachability است؛ `git cherry` Patch-equivalent Commitها را هم تشخیص می‌دهد.
+
+## Troubleshooting
+اگر upstream مشخص نیست، refها را صریح بده؛ تفاوت محتوایی Commitهای اصلاح‌شده ممکن است تشخیص Patch-equivalence را پیچیده کند.
+
+## هشدارها و نکات ایمنی
+علامت منفی به معنی ancestor بودن همان Commit نیست؛ یعنی تغییر معادل از نظر Patch پیدا شده است.
+
+## تمرین عملی
+دو Branch بساز که یک تغییر با SHA متفاوت داشته باشند و نتیجه cherry را بررسی کن.
+
+## بررسی پس از اجرا
+خروجی را با ابزارهای مشاهده‌ای مناسب بررسی کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا وضعیت مخزن را مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.

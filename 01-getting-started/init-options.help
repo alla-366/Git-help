@@ -1,0 +1,37 @@
+# گزینه‌های git init
+
+## کاربرد و مدل ذهنی
+`git init` ساختار metadata یک Repository جدید را در مسیر مشخص ایجاد می‌کند و می‌تواند Branch اولیه، قالب ref و ساختار bare را تعیین کند.
+
+## Syntax
+```bash
+git init
+git init -b main
+git init --bare server.git
+git init --initial-branch=main project
+git init --separate-git-dir=/path/to/gitdir project
+```
+
+## Options و رفتار دقیق
+`-b/--initial-branch` نام Branch اولیه؛ `--bare` بدون Working Tree؛ `--separate-git-dir` جداسازی Git directory؛ `--shared` مجوزهای گروهی برای مخزن مشترک.
+
+## مثال عملی
+یک Repository معمولی و یک bare بساز؛ مسیر Git directory و وجود Working Tree را مقایسه کن.
+
+## اثر بر وضعیت Repository
+Git directory ساخته می‌شود؛ در حالت bare فایل‌های پروژه به‌عنوان Working Tree checkout نمی‌شوند.
+
+## تفاوت با فرمان‌های مشابه
+`clone` از مخزن موجود کپی می‌سازد؛ `init` Repository تازه مقداردهی می‌کند.
+
+## Troubleshooting
+اگر فرمان داخل Repository موجود اجرا شود رفتار متفاوت است؛ پیش از اجرا مسیر و `git rev-parse` را بررسی کن.
+
+## هشدارها و نکات ایمنی
+از `--shared` فقط با فهم مجوزهای filesystem و مدل همکاری استفاده کن؛ bare repo را به‌عنوان پوشه کاری ویرایش نکن.
+
+## تمرین عملی
+Repository معمولی، bare و separate git dir را در محیط آزمایشی بساز و ساختارشان را بررسی کن.
+
+## بررسی پس از اجرا
+خروجی را با ابزارهای مشاهده‌ای مناسب بررسی کن. برای فرمان‌های تغییردهنده، پیش و پس از اجرا وضعیت مخزن را مقایسه کن. عملیات مخرب فقط در Repository آزمایشی انجام شود.
