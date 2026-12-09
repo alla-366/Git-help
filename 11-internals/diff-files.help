@@ -1,0 +1,35 @@
+# git diff-files
+
+## کاربرد و مدل ذهنی
+`git diff-files` تفاوت فایل‌های Working Tree با Index را نمایش می‌دهد؛ برای بررسی تغییرات unstaged در سطح plumbing استفاده می‌شود.
+
+## Syntax
+```bash
+git diff-files
+git diff-files --name-status
+git diff-files --raw
+```
+
+## Options و رفتار دقیق
+`--name-status` خلاصه فایل‌ها؛ `--raw` mode و Object ID و status خام را نمایش می‌دهد؛ مسیرها می‌توانند محدوده را محدود کنند.
+
+## مثال عملی
+یک فایل tracked را بعد از Stage دوباره ویرایش کن و diff-files را اجرا کن.
+
+## اثر بر وضعیت Repository
+فقط‌خواندنی است و وضعیت مخزن را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git diff` ابزار روزمره است؛ `diff-files` مقایسه مستقیم Working Tree و Index را انجام می‌دهد.
+
+## Troubleshooting
+اگر خروجی خالی است مطمئن شو فایل tracked و پس از Stage تغییر کرده باشد.
+
+## هشدارها و نکات ایمنی
+خروجی raw برای parser باید با قواعد quoting و مسیرهای خاص مدیریت شود.
+
+## تمرین عملی
+یک تغییر staged و سپس unstaged بساز و خروجی diff-files را با `git diff` مقایسه کن.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

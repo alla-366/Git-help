@@ -1,0 +1,37 @@
+# گزینه‌های git show-ref و symbolic-ref
+
+## کاربرد و مدل ذهنی
+`show-ref` refهای موجود را فهرست می‌کند؛ `symbolic-ref` ref نمادین مانند HEAD را می‌خواند یا در سطح پایین تغییر می‌دهد.
+
+## Syntax
+```bash
+git show-ref
+git show-ref --heads
+git show-ref --tags
+git show-ref --verify refs/heads/main
+git symbolic-ref HEAD
+```
+
+## Options و رفتار دقیق
+`--heads` فقط Branchها؛ `--tags` فقط Tagها؛ `--verify` تطبیق دقیق ref؛ `symbolic-ref HEAD` مقصد نمادین HEAD را نشان می‌دهد.
+
+## مثال عملی
+refهای Branch و Tag را جدا فهرست کن و مقصد HEAD را بخوان.
+
+## اثر بر وضعیت Repository
+خواندن فقط‌خواندنی است؛ symbolic-ref بدون گزینه مناسب برای تغییر ref نیازمند دقت بالاست.
+
+## تفاوت با فرمان‌های مشابه
+`git branch` نمایش مناسب‌تر Branchها را می‌دهد؛ `show-ref` همه refهای منتخب را با SHA نشان می‌دهد.
+
+## Troubleshooting
+اگر ref مورد انتظار نیست، مسیر کامل `refs/heads/...` یا `refs/remotes/...` را بررسی کن.
+
+## هشدارها و نکات ایمنی
+تغییر مستقیم symbolic ref می‌تواند Repository را در وضعیت نامعتبر قرار دهد؛ در کار روزمره از switch و branch استفاده کن.
+
+## تمرین عملی
+Branchها، Tagها و HEAD را با این ابزارها بررسی کن.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

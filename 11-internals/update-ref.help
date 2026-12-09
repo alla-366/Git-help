@@ -1,0 +1,35 @@
+# git update-ref
+
+## کاربرد و مدل ذهنی
+`git update-ref` refها را به‌صورت اتمیک ایجاد، به‌روزرسانی یا حذف می‌کند و برای ابزارسازی و عملیات سطح‌پایین Git است.
+
+## Syntax
+```bash
+git update-ref refs/heads/backup HEAD
+git update-ref refs/heads/backup <new-sha> <old-sha>
+git update-ref -d refs/heads/backup
+```
+
+## Options و رفتار دقیق
+با ارائه old SHA می‌توان شرط کرد ref فقط اگر هنوز همان مقدار مورد انتظار را دارد تغییر کند؛ این روش از به‌روزرسانی ناخواسته جلوگیری می‌کند.
+
+## مثال عملی
+در مخزن آزمایشی ref پشتیبان بساز، SHA آن را ببین و با شرط old SHA تغییر بده.
+
+## اثر بر وضعیت Repository
+مستقیماً ref را تغییر می‌دهد؛ لزوماً Working Tree را Switch نمی‌کند.
+
+## تفاوت با فرمان‌های مشابه
+`git branch` برای مدیریت Branch معمولی مناسب‌تر است؛ `update-ref` کنترل سطح‌پایین و اتمیک می‌دهد.
+
+## Troubleshooting
+اگر فرمان رد شد، SHA فعلی ref را دوباره بخوان؛ شرط old SHA ممکن است دیگر برقرار نباشد.
+
+## هشدارها و نکات ایمنی
+اشتباه در ref path یا SHA می‌تواند دسترسی به تاریخچه را مختل کند؛ روی مخزن واقعی آزمایش نکن.
+
+## تمرین عملی
+یک ref آزمایشی بساز و حذف کن؛ تفاوت آن را با Branch و HEAD توضیح بده.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

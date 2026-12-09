@@ -1,0 +1,35 @@
+# git diff-index
+
+## کاربرد و مدل ذهنی
+`git diff-index` Tree مشخصی را با Index یا Working Tree مقایسه می‌کند و برای فهم وضعیت staged و unstaged در سطح plumbing مفید است.
+
+## Syntax
+```bash
+git diff-index HEAD
+git diff-index --cached HEAD
+git diff-index --name-status HEAD
+```
+
+## Options و رفتار دقیق
+`--cached` مقایسه Tree با Index؛ بدون آن می‌تواند وضعیت Working Tree را نیز بررسی کند؛ `--name-status` خلاصه مسیرها.
+
+## مثال عملی
+پس از Stage کردن فایل، خروجی با و بدون `--cached` را مقایسه کن.
+
+## اثر بر وضعیت Repository
+فقط‌خواندنی است و Index یا فایل‌ها را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git diff --cached` فرمان روزمره و خواناتر است؛ `diff-index` ابزار سطح‌پایین‌تر برای اسکریپت و plumbing است.
+
+## Troubleshooting
+اگر خروجی با انتظار متفاوت است، فایل را refresh و وضعیت Index را با `ls-files --stage` بررسی کن.
+
+## هشدارها و نکات ایمنی
+برای اسکریپت‌ها exit code و فرمت خروجی را دقیق مدیریت کن.
+
+## تمرین عملی
+یک تغییر staged و یک تغییر unstaged بساز و تفاوت دو مقایسه را ثبت کن.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

@@ -1,23 +1,35 @@
 # git write-tree و read-tree
 
 ## کاربرد و مدل ذهنی
-`write-tree` محتوای Index را به Tree Object تبدیل می‌کند؛ `read-tree` یک Tree را در Index می‌خواند.
+`write-tree` محتوای Index را به Tree Object تبدیل می‌کند؛ `read-tree` یک Tree را در Index می‌خواند. این‌ها اجزای داخلی ساخت Snapshot هستند.
 
 ## Syntax
 ```bash
 git write-tree
 git read-tree HEAD
+git read-tree --reset HEAD
 ```
 
-## مثال و بررسی
-در آزمایشگاه ارتباط Index و Tree را مشاهده کن.
+## Options و رفتار دقیق
+`write-tree` شناسه Tree را برمی‌گرداند؛ `read-tree` Index را از Tree پر می‌کند؛ `--reset` Index را با Tree هدف هم‌تراز می‌کند.
 
-## نکات مهم
-- پیش از عملیات، `git status` را بررسی کن.
-- پس از اجرا، نتیجه را با ابزارهای مشاهده‌ای مناسب بازبینی کن.
+## مثال عملی
+در Repository آزمایشی پس از Stage از write-tree استفاده کن و SHA را با Tree مربوط به Commit مقایسه کن.
 
-## هشدارها
-`read-tree` می‌تواند Index را تغییر دهد؛ روی مخزن کاری مهم بدون بررسی استفاده نکن.
+## اثر بر وضعیت Repository
+`write-tree` Object می‌نویسد؛ `read-tree` Index را تغییر می‌دهد و ممکن است staged state را جایگزین کند.
 
-## تمرین
-در Repository آزمایشی اجرا کن و اثر آن را بر فایل‌ها، Index و تاریخچه بررسی کن.
+## تفاوت با فرمان‌های مشابه
+`git add` و `git reset` رابط‌های سطح‌بالا برای کار روزمره‌اند؛ این دو فرمان plumbing هستند.
+
+## Troubleshooting
+اگر write-tree خطا می‌دهد، Index باید ساختار معتبر داشته باشد و conflict stageهای حل‌نشده نداشته باشد.
+
+## هشدارها و نکات ایمنی
+`read-tree --reset` می‌تواند Index فعلی را کنار بزند؛ فقط روی Repository آزمایشی اجرا کن.
+
+## تمرین عملی
+یک فایل را Stage کن، Tree بساز، سپس Index را از HEAD دوباره بخوان و تفاوت را بررسی کن.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

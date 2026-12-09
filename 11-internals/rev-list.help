@@ -1,0 +1,37 @@
+# git rev-list
+
+## کاربرد و مدل ذهنی
+`git rev-list` Commitهای قابل‌دسترسی از revisionها را فهرست می‌کند و پایه بسیاری از عملیات پیمایش تاریخچه و اسکریپت‌های Git است.
+
+## Syntax
+```bash
+git rev-list HEAD
+git rev-list --all --count
+git rev-list --max-count=10 HEAD
+git rev-list main..feature
+git rev-list --objects HEAD
+```
+
+## Options و رفتار دقیق
+`--all` همه refها؛ `--count` شمارش؛ `--max-count` محدودیت؛ `--since/--until` تاریخ؛ `--objects` نمایش Objectهای قابل‌دسترسی؛ `--parents` نمایش والدها.
+
+## مثال عملی
+تعداد Commitهای Branch را با `--count` بگیر و Commitهای feature که در main نیستند با range مقایسه کن.
+
+## اثر بر وضعیت Repository
+فقط تاریخچه و Object graph را می‌خواند.
+
+## تفاوت با فرمان‌های مشابه
+`git log` نمایش انسانی و قالب‌پذیرتر می‌دهد؛ `rev-list` خروجی پایه‌ای‌تر و مناسب پردازش اسکریپتی دارد.
+
+## Troubleshooting
+اگر نتیجه غیرمنتظره است، revision range، `--all` و refs موجود را بررسی کن.
+
+## هشدارها و نکات ایمنی
+خروجی `--objects` می‌تواند شناسه Objectهای فایل‌های حساس تاریخچه را نشان دهد؛ آن را بی‌دلیل منتشر نکن.
+
+## تمرین عملی
+Commit count و محدوده Commitهای دو Branch را استخراج کن.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

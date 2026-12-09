@@ -1,0 +1,36 @@
+# گزینه‌های git hash-object
+
+## کاربرد و مدل ذهنی
+`git hash-object` شناسه محتوای فایل را محاسبه می‌کند و با `-w` می‌تواند Blob را در Object Database بنویسد.
+
+## Syntax
+```bash
+git hash-object file.txt
+git hash-object -w file.txt
+git hash-object --stdin
+git hash-object --path=script.sh --stdin
+```
+
+## Options و رفتار دقیق
+`-w` نوشتن Object؛ `--stdin` خواندن محتوا از ورودی؛ `--path` اعمال attributeهای مسیر برای تبدیل محتوا؛ `--no-filters` غیرفعال‌کردن clean filterها.
+
+## مثال عملی
+یک فایل را Hash کن؛ محتوای مشابه را در فایل دیگری قرار بده و شناسه‌ها را مقایسه کن.
+
+## اثر بر وضعیت Repository
+بدون `-w` فقط hash محاسبه می‌شود؛ با `-w` Blob وارد Object Database می‌شود اما هنوز به Tree یا Commit متصل نیست.
+
+## تفاوت با فرمان‌های مشابه
+`hash-object` Blob را می‌سازد؛ `add` فایل را در Index ثبت می‌کند و معمولاً Object لازم را هم می‌نویسد.
+
+## Troubleshooting
+اگر SHA متفاوت است EOL، محتوا و filterها را بررسی کن؛ محتوای بایت‌به‌بایت معیار Hash است.
+
+## هشدارها و نکات ایمنی
+نوشتن Object به معنی ثبت در تاریخچه نیست؛ Blob ممکن است تا اتصال به ref قابل‌دسترسی نباشد.
+
+## تمرین عملی
+دو فایل با محتوای یکسان و سپس محتوای متفاوت Hash کن؛ اثر `-w` را با cat-file ببین.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

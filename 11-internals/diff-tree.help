@@ -1,0 +1,35 @@
+# git diff-tree
+
+## کاربرد و مدل ذهنی
+`git diff-tree` اختلاف Treeهای Commitها را بررسی می‌کند و برای تحلیل تغییرات Commit و اسکریپت‌های تاریخچه مفید است.
+
+## Syntax
+```bash
+git diff-tree --no-commit-id --name-status -r HEAD
+git diff-tree -p HEAD^ HEAD
+git diff-tree --root --stat HEAD
+```
+
+## Options و رفتار دقیق
+`-r` پیمایش بازگشتی Treeها؛ `--name-status` نام و نوع تغییر؛ `-p` Patch؛ `--root` مقایسه Commit ریشه با حالت خالی؛ `--no-commit-id` حذف شناسه Commit از خروجی.
+
+## مثال عملی
+فایل‌های تغییرکرده آخرین Commit را با name-status فهرست و Patch همان Commit را ببین.
+
+## اثر بر وضعیت Repository
+فقط Treeها را مقایسه می‌کند و فایل یا تاریخچه را تغییر نمی‌دهد.
+
+## تفاوت با فرمان‌های مشابه
+`git diff` رابط عمومی مقایسه است؛ `diff-tree` مستقیماً روی ساختار Treeها تمرکز دارد.
+
+## Troubleshooting
+اگر Commit ریشه است، والد ندارد؛ از `--root` برای نمایش تغییرات اولیه استفاده کن.
+
+## هشدارها و نکات ایمنی
+برای اسکریپت، خروجی نام فایل را با `-z` و parser مناسب مدیریت کن تا مسیرهای دارای فاصله خراب نشوند.
+
+## تمرین عملی
+خروجی diff-tree برای یک Commit معمولی، Merge Commit و Root Commit را مقایسه کن.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

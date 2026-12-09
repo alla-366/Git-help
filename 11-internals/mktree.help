@@ -1,0 +1,34 @@
+# git mktree
+
+## کاربرد و مدل ذهنی
+`git mktree` ورودی ساختاریافته از stdin را به Tree Object تبدیل می‌کند؛ برای فهم ساختار داخلی Tree و ابزارسازی استفاده می‌شود.
+
+## Syntax
+```bash
+printf '100644 blob <blob-sha>\tfile.txt\n' | git mktree
+git cat-file -p <tree-sha>
+```
+
+## Options و رفتار دقیق
+هر ورودی شامل mode، نوع Object، SHA و نام مسیر است؛ ورودی باید با قالب مورد انتظار Git دقیق باشد.
+
+## مثال عملی
+یک Blob بساز و با mktree یک Tree تک‌فایلی ایجاد کن؛ سپس با cat-file محتوای Tree را ببین.
+
+## اثر بر وضعیت Repository
+Object از نوع Tree ساخته می‌شود؛ Index و Branch جاری تغییر نمی‌کنند.
+
+## تفاوت با فرمان‌های مشابه
+`git write-tree` از Index Tree می‌سازد؛ `mktree` Tree را از ورودی متنی صریح می‌سازد.
+
+## Troubleshooting
+اگر mktree ورودی را رد کرد، mode، نوع Object، SHA و tab جداکننده را بررسی کن.
+
+## هشدارها و نکات ایمنی
+این فرمان ساختار پایین‌سطحی می‌سازد؛ روی Repository اصلی برای تغییر فایل‌ها استفاده روزمره ندارد.
+
+## تمرین عملی
+یک Blob و Tree بساز و رابطه mode و نام فایل و Object ID را تحلیل کن.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.

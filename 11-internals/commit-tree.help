@@ -1,0 +1,35 @@
+# git commit-tree
+
+## کاربرد و مدل ذهنی
+`git commit-tree` از یک Tree Object و والدهای مشخص، Commit Object می‌سازد. این فرمان plumbing است و به‌تنهایی Branch را جلو نمی‌برد.
+
+## Syntax
+```bash
+TREE=$(git write-tree)
+git commit-tree "$TREE" -m "plumbing commit"
+git commit-tree "$TREE" -p HEAD -m "child commit"
+```
+
+## Options و رفتار دقیق
+`-p` والد Commit؛ چند بار استفاده از `-p` برای چند والد؛ `-m` پیام؛ خروجی SHA Commit جدید است.
+
+## مثال عملی
+در مخزن disposable یک Commit plumbing بساز و سپس با `git cat-file -p <sha>` metadata آن را بررسی کن.
+
+## اثر بر وضعیت Repository
+Object جدید ساخته می‌شود اما HEAD و Branch جاری خودکار به آن اشاره نمی‌کنند.
+
+## تفاوت با فرمان‌های مشابه
+`git commit` Index را Commit می‌کند و Branch را جلو می‌برد؛ `commit-tree` فقط Commit Object می‌سازد.
+
+## Troubleshooting
+اگر Tree نامعتبر است، SHA و وجود Tree Object را با cat-file بررسی کن.
+
+## هشدارها و نکات ایمنی
+Commit ساخته‌شده ممکن است بدون ref بماند؛ پس از آزمایش یک ref موقت برای نگهداری آن بساز یا در مخزن disposable بمان.
+
+## تمرین عملی
+یک Commit با والد و سپس یک Merge Commit با دو والد در مخزن آزمایشی بساز.
+
+## بررسی پس از اجرا
+خروجی را با `git status`، `git cat-file`، `git show-ref` و در صورت ارتباط `git diff` بررسی کن. فرمان‌های plumbing که Object یا ref می‌سازند فقط در Repository آزمایشی اجرا شوند.
